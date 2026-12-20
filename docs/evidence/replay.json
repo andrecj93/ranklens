@@ -1,0 +1,23 @@
+{
+  "theorem": "WeierstrassCurve.Affine.Rat.weakBSD",
+  "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "startedUtc": "2026-12-20T16:32:58.9577977+00:00",
+  "finishedUtc": "2026-12-20T16:37:32.7220626+00:00",
+  "checks": [
+    {
+      "tool": "con-leche",
+      "exitCode": 2,
+      "verdict": "Control: sorryAx detected in the challenge alone."
+    },
+    {
+      "tool": "con-leche",
+      "exitCode": 0,
+      "verdict": "con-leche: theorem WeierstrassCurve.Affine.Rat.weakBSD justified by the solution"
+    },
+    {
+      "tool": "con-ron",
+      "exitCode": 0,
+      "verdict": "con-ron: theorem WeierstrassCurve.Affine.Rat.weakBSD justified by the solution"
+    }
+  ]
+}

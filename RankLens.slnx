@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/RankLens/RankLens.csproj" />
+  <Project Path="tests/RankLens.Tests/RankLens.Tests.csproj" />
+</Solution>

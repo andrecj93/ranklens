@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RankLens</title>
+<style>
+:root{--ink:#132f33;--muted:#4e666a;--line:#cfdedb;--green:#006a57;--soft:#ddf4e9;--orange:#9a461c;--paper:#f9faf7;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,-apple-system,sans-serif}
+a{color:var(--green);text-underline-offset:.2em}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:1px solid var(--line);border-radius:8px;background:white;padding:7px 14px;font-weight:600}
+button:hover,button[aria-pressed=true]{border-color:var(--green);background:var(--soft)}
+:focus-visible{outline:3px solid #4287de;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,main,footer{width:min(1120px,91vw);margin:auto}
+.bar,nav,.brand,.controls,.choice,.lang,.summary,footer,.status{display:flex;align-items:center}
+.bar{gap:4vw;justify-content:space-between}
+.brand{font-size:23px;font-weight:760;letter-spacing:-.9px;gap:9px}
+nav{flex:1;gap:28px}
+nav a,.brand,.status{color:var(--ink);text-decoration:none}
+nav a{font-size:14px;font-weight:600;white-space:nowrap;padding:24px 0 21px;border-bottom:3px solid transparent;color:var(--muted)}
+nav a:hover,nav a[aria-current]{color:var(--green);border-color:var(--green)}
+.lang{gap:16px}
+.lang button{font-size:13px;font-weight:600;padding:6px 10px}
+.status{font-size:13px;color:var(--muted);gap:8px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#90a29c}
+.status[data-ok=true]::before{background:#008469;box-shadow:0 0 0 4px var(--soft)}
+#offline{font-size:14px;color:var(--green);border-left:3px solid var(--green);padding:3px 12px;margin:0 0 24px}
+main{padding:clamp(35px,5vw,66px) 0 48px;min-height:75vh}
+.split{display:grid;grid-template-columns:1fr 1.03fr;gap:6%;align-items:center}
+.split>*{min-width:0}
+h1,h2,h3,p,figure,pre{margin:0}
+h1{font:normal clamp(40px,4.4vw,60px)/1.07 Georgia,serif;letter-spacing:-.04em;text-wrap:balance;margin:13px 0 14px}
+h2{font-size:clamp(21px,2.4vw,28px);line-height:1.24;letter-spacing:-.03em}
+h3{font-size:18px;letter-spacing:-.02em}
+p,small,figcaption{color:var(--muted)}
+p{max-width:70ch}
+.tag,.metric strong{letter-spacing:.11em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--green)}
+form{margin-top:24px}
+label{font-size:14px;font-weight:650}
+.toggle{display:inline-flex;align-items:center;gap:10px;color:var(--green);margin:0 0 16px;cursor:pointer}
+.toggle input{padding:0;flex:none;width:19px;height:19px;accent-color:var(--green);margin:0}
+.controls{margin:6px 0 12px;gap:10px}
+input{width:0;flex:1;padding:10px 15px;border:1px solid #97ada9;background:white;border-radius:9px;font:22px/1.3 var(--mono)}
+button.go{background:var(--green);color:white;border-color:var(--green);padding:11px 20px;white-space:nowrap}
+button.go:hover{background:#005444}
+.choice{gap:6px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.choice button{padding:5px 12px;min-width:40px;font-variant-numeric:tabular-nums}
+.choice span{margin-right:5px}
+.graph{background:radial-gradient(#19454126 .85px,transparent 1.15px) center/16px 16px,#e6f4ee;border:1px solid #c9e2d7;border-radius:18px;position:relative;padding:16px}
+.graph svg{display:block;width:100%;margin:auto;max-height:300px;overflow:visible}
+.graph figcaption{text-align:center;font-size:13px;color:#24574f;font-weight:550;margin:8px 0 1px}
+.graph text{fill:#005c50;font:600 19px var(--mono);paint-order:stroke;stroke:#e6f4ee;stroke-width:6px;stroke-linejoin:round}
+.graph text.big{font:bold 30px Georgia,serif;stroke:none}
+.graph .plain{stroke:none;font-size:15px}
+.panel{margin-top:38px;border:1px solid var(--line);border-radius:15px;background:white;padding:clamp(20px,3vw,34px);box-shadow:0 4px 10px #112c2604}
+.summary{align-items:flex-start;gap:16px}
+.summary p,.panel h2+p,.panel h3+p{margin-top:6px}
+.icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--green);font-size:23px;line-height:1}
+.icon.no{color:var(--orange);background:#ffeadb}
+.metrics{border-top:1px solid var(--line);margin-top:24px;padding-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.metric strong{display:block;letter-spacing:.06em;font-size:11px;color:var(--muted)}
+.metric b{display:block;margin:4px 0;font:600 clamp(19px,2.1vw,25px)/1.3 var(--mono);letter-spacing:-.05em;overflow-wrap:anywhere}
+.metric p,details p,.help{font-size:14px}
+details{border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+summary{cursor:pointer;font-size:15px;font-weight:650;color:var(--green)}
+details p,details ul{margin:10px 0 0}
+details ul{padding-left:22px}
+li{margin:6px 0}
+code,pre{font:14px/1.65 var(--mono);overflow-wrap:anywhere}
+pre{white-space:pre-wrap;background:#102e31;color:#c6ffeb;padding:16px 19px;border-radius:9px;margin:12px 0}
+.formula{display:block;margin:17px 0 8px;font:italic 22px/1.4 Georgia,serif;overflow-wrap:anywhere}
+#areaError,#curveError{color:var(--orange);margin-top:8px}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+footer{padding:23px 0 35px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:920px){.status{font-size:0;gap:0;padding:10px}nav{gap:19px}.split{gap:4%}.graph{padding:12px}.lang{gap:4px}}
+@media(max-width:750px){
+.bar{flex-wrap:wrap;gap:0;padding-top:14px}
+nav{order:3;flex:1 0 100%;justify-content:space-between;gap:8px}
+nav a{padding:14px 0 11px;font-size:13px}
+.status{font-size:12px;gap:7px}
+.split{grid-template-columns:1fr;gap:24px}
+.graph svg{max-height:210px}
+.panel{margin-top:20px}
+.metrics{grid-template-columns:1fr;gap:16px}
+.metric b{font-size:22px}
+.summary{gap:10px}
+.icon{width:30px;height:30px;font-size:19px}
+button.go{padding-inline:13px}
+}
+@media(max-width:410px){.status{font-size:0;gap:0}.choice button{padding:5px 8px;min-width:35px}nav a{font-size:12px}.lang button{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="brand" href="#curve"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006a57"/><g stroke="white" fill="none" stroke-width="2.1" stroke-linecap="round"><circle cx="16" cy="16" r="10"/><path d="M23 23L30 30M8 20Q16 22 21 9"/></g><circle cx="16" cy="17" r="3" fill="#a2f6bc"/></svg>RankLens</a>
+<nav>
+<a href="#curve" data-pt="Curva elíptica">Curve study</a>
+<a href="#area" data-pt="Áreas">Area explorer</a>
+<a href="#proof" data-pt="Verificar prova">Proof check</a>
+</nav>
+<div class="lang"><a class="status" id="status" href="#proof" aria-label="Proof status">…</a><button type="button" id="language" lang="pt-PT">PT</button></div>
+</div>
+</header>
+<main>
+<p hidden id="offline" data-pt="Demonstração offline com resultados pré-calculados em C#. Para repetir os cálculos ou verificar a prova, executa o RankLens no teu computador.">Offline demo with results precomputed in C#. Run RankLens on your computer to repeat calculations or verify the proof.</p>
+<noscript>Enable JavaScript to run the local lab.</noscript>
+<section id="area" hidden>
+<div class="split">
+<div>
+<div class="tag" data-pt="Números congruentes">Congruent numbers</div>
+<h1 data-pt="Que áreas são possíveis?">Which areas are possible?</h1>
+<p data-pt="Escolhe uma área. Será que existe um triângulo retângulo com essa área exata e os três lados a medir frações de uma unidade?">Pick an area. Can a right triangle have exactly that area if all three side lengths must be fractions of a unit?</p>
+<form id="test">
+<label for="n" data-pt="Área inteira de 1 a 1 000 000">Whole number from 1 to 1,000,000</label>
+<div class="controls"><input type="number" id="n" name="n" min="1" max="1000000" required step="1" value="6" inputmode="numeric"><button class="go" type="submit" data-pt="Testar área →">Test area →</button></div>
+<div class="choice"><span data-pt="Experimenta">Try</span><button type="button">1</button><button type="button">5</button><button type="button">6</button><button type="button">24</button><button type="button">157</button><button type="button">194</button></div>
+</form>
+<p id="areaError" role="alert"></p>
+</div>
+<figure id="areaGraph" class="graph" hidden><svg viewBox="0 0 430 245" aria-hidden="true" id="visual"></svg><figcaption id="caption"></figcaption></figure>
+</div>
+<div id="result" class="panel" hidden>
+<div class="summary" aria-live="polite"><span id="icon" class="icon" aria-hidden="true"></span><div><h2 id="answer"></h2><p id="reason"></p></div></div>
+<div class="metrics">
+<div class="metric"><strong data-pt="1 · Reduzir">1 · Reduce</strong><b id="reduced"></b><p data-pt="Separa o maior fator quadrado. Ele só muda a escala dos lados.">Remove the largest square factor. It only changes the scale of the sides.</p></div>
+<div class="metric"><strong data-pt="2 · Contar soluções">2 · Count solutions</strong><b id="counts"></b><p data-pt="Contam-se os triplos inteiros e, depois, os que têm z par.">Count all integer triples, then the subset with even z.</p></div>
+<div class="metric"><strong data-pt="3 · Teste de Tunnell">3 · Tunnell’s test</strong><b id="compare"></b><p data-pt="O total tem de ser o dobro da segunda contagem.">The first count must be twice the second.</p></div>
+</div>
+<details id="examples" hidden><summary data-pt="Verificar os três lados exatos">Check the exact side lengths</summary><ul id="sides"></ul><p data-pt="Com estes valores, a² + b² = c² e a × b / 2 é a área pedida.">These values satisfy a² + b² = c² and a × b / 2 equals the requested area.</p></details>
+<details><summary data-pt="Onde entra a prova de Birch e Swinnerton-Dyer?">Where does the Birch and Swinnerton-Dyer proof enter?</summary>
+<span class="formula" id="equation"></span>
+<p data-pt="Contamos as soluções inteiras da equação, incluindo as mudanças de sinal. Se a igualdade entre contagens falhar, o teorema de Tunnell exclui a área. Se for satisfeita, a igualdade dos postos de Birch e Swinnerton-Dyer (BSD) permite concluir que a área é possível. Um exemplo exato também prova um resultado positivo diretamente.">We count integer solutions to this equation, including sign changes. If the count test fails, Tunnell’s theorem rules out the area. If it passes, the Birch and Swinnerton-Dyer (BSD) rank equality makes the test sufficient. An exact example also proves a positive result directly.</p>
+<p><a href="#proof" data-pt="Consultar a verificação local →">Inspect local verification →</a></p>
+</details>
+</div>
+</section>
+<section id="curve">
+<div class="split">
+<div>
+<div class="tag">LMFDB · 234446.a1</div>
+<h1 data-pt="O posto analítico é 2 ou 4?">Is the analytic rank 2 or 4?</h1>
+<p data-pt="A LMFDB documentou duas possibilidades para esta curva. O C# calcula dois limites. Experimenta desativar a igualdade de BSD para ver o que cada limite permite concluir.">The LMFDB recorded two possibilities for this curve. C# computes two bounds. Switch off the BSD equality to see what the bounds tell us on their own.</p>
+<div class="formula">y² + xy = x³ − x² − 79x + 289</div>
+<p class="help"><a href="https://www.lmfdb.org/EllipticCurve/Q/234446/a/1" data-pt="Ver os dados de origem ↗">See the source data ↗</a> · <a href="https://www.lmfdb.org/L/2/13888/1.1/c1/0/8/Reliability" data-pt="A questão original ↗">Original question ↗</a></p>
+</div>
+<figure class="graph"><svg viewBox="0 0 430 245" id="plot" aria-hidden="true"></svg><figcaption data-pt="Pontos de partida (4, 3), (5, −2), (6, −1) e (8, 7)">Starting points (4, 3), (5, −2), (6, −1) and (8, 7)</figcaption></figure>
+</div>
+<p id="curveError" role="status"></p>
+<div class="panel" id="curveResult" hidden>
+<label class="toggle"><input id="useBsd" type="checkbox" checked><span data-pt="Aplicar a igualdade dos postos de BSD">Apply the BSD rank equality</span></label>
+<h2 id="bounds" aria-live="polite"></h2>
+<p id="interpretation"></p>
+<div class="metrics">
+<div class="metric"><strong data-pt="Posto algébrico">Algebraic rank</strong><b id="lo"></b><p data-pt="Os quatro pontos são independentes.">The four points are independent.</p></div>
+<div class="metric"><strong data-pt="Ordem analítica">Analytic order</strong><b id="hi"></b><p data-pt="A quarta derivada da função completada é positiva.">The completed function’s fourth derivative is positive.</p></div>
+<div class="metric"><strong data-pt="Posto exato">Exact rank</strong><b id="rank"></b><a href="#proof" data-pt="Verificar a prova →">Check the proof →</a></div>
+</div>
+<details><summary data-pt="Inspecionar os limites calculados">Inspect computed bounds</summary>
+<p id="interval"></p><p data-pt="Matriz de independência e primeiros coeficientes">Independence matrix and initial coefficients</p><pre id="matrix"></pre>
+</details>
+</div>
+</section>
+<section id="proof" hidden>
+<div class="tag" data-pt="Execução local · Lean">Local replay · Lean</div>
+<h1 data-pt="Verificar a prova">Check the proof</h1>
+<p data-pt="Verifica se a demonstração formal publicada pela OpenAI resolve o enunciado sobre o posto de todas as curvas elípticas sobre os racionais. A fórmula geral do primeiro coeficiente não nulo fica fora deste teste.">Check whether the formal proof published by OpenAI establishes the rank equality for every elliptic curve over the rationals. The full leading coefficient formula is outside this check.</p>
+<div class="panel">
+<h2 id="proofResult" aria-live="polite">…</h2>
+<p id="proofExplanation"></p>
+<pre id="metadata" hidden></pre>
+<p data-pt="As exportações de Andrew Sutherland, do MIT, incluem o enunciado e a prova. Os verificadores externos do Lean comparam os dois. Este teste diz respeito ao teorema geral. Os exemplos em C# têm testes próprios.">Andrew Sutherland at MIT provides the exported statement and proof. External Lean checkers compare the two. The check covers the general theorem. The C# applications have separate tests.</p>
+</div>
+<div class="panel">
+<h2 data-pt="Repetir no teu computador">Replay on your machine</h2>
+<p data-pt="Depois de preparares os ficheiros segundo o README, interrompe o servidor e executa este comando na raiz do projeto. Substitui PATH pela pasta dos ficheiros.">Prepare the files as described in the README, stop the server, then run this from the repository root. Replace PATH with the folder containing the inputs.</p>
+<pre>dotnet run --project src/RankLens -- lab --proof PATH</pre>
+<p data-pt="O indicador mostra apenas a verificação feita nesta execução do servidor.">The indicator only reflects checks performed in the current server process.</p>
+</div>
+</section>
+</main>
+<footer><span data-pt="RankLens · Laboratório local de matemática">RankLens · Local mathematics lab</span><div class="links"><a href="https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md" data-pt="OpenAI · Âmbito ↗">OpenAI · Scope ↗</a><a href="https://math.mit.edu/~drew/openai-bsd/">MIT · Andrew Sutherland ↗</a></div></footer>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+let pt=false, area=null, curve=null, proof=null, proofError=false, pending=0;
+const t=(english,portuguese)=>pt?portuguese:english;
+const num=x=>x.toLocaleString(pt?"pt-PT":"en-US");
+const text=(id,value)=>{el(id).textContent=value};
+const snapshot=null /* offline data */;
+if(snapshot){
+  el("offline").hidden=false;
+  el("n").max="200";
+  const label=document.querySelector('label[for="n"]');
+  label.dataset.pt="Área inteira de 1 a 200";
+  label.textContent="Whole number from 1 to 200";
+}
+const labelNodes=document.querySelectorAll("[data-pt]");
+labelNodes.forEach(node=>node.dataset.en=node.textContent);
+function failure(){
+  return t("Could not load the result. Check that the local server is running, then try again.",
+           "Não foi possível obter o resultado. Confirma que o servidor local está ativo e tenta de novo.");
+}
+async function load(path){
+  if(snapshot){
+    if(!Object.hasOwn(snapshot,path)) throw Error("Unavailable offline");
+    return snapshot[path];
+  }
+  const r=await fetch("/api/"+path);
+  if(!r.ok) throw Error(r.status);
+  return await r.json();
+}
+function renderProof(){
+  const ok=proof?.verified===true;
+  const title=proofError?t("Status unavailable","Estado indisponível"):
+    !proof?"…":ok?t("Verified locally","Verificado localmente"):t("No local replay","Sem verificação local");
+  text("status",title);
+  el("status").dataset.ok=String(ok);
+  el("status").setAttribute("aria-label",title);
+  text("proofResult",title);
+  text("proofExplanation",proofError?failure():!proof?"":ok?
+    t("The local checkers accepted the exported solution for the target theorem.",
+      "Os verificadores locais aceitaram a solução exportada para o teorema indicado."):
+    t("This session uses the published rank equality as an input. Run both checkers to verify the proof locally.",
+      "Esta sessão usa a igualdade dos postos publicada como hipótese. Executa os dois verificadores para validar a prova localmente."));
+  el("metadata").hidden=!proof;
+  if(proof)text("metadata",[proof.theorem,"Commit "+proof.commit,...proof.checks.map(v=>typeof v==="string"?v:JSON.stringify(v))].join("\n"));
+}
+const ns="http://www.w3.org/2000/svg";
+function svg(parent,name,attributes,label){
+  const item=document.createElementNS(ns,name);
+  for(const [key,value] of Object.entries(attributes))item.setAttribute(key,value);
+  if(label!==undefined)item.textContent=label;
+  parent.append(item);
+}
+function drawGraph(){
+  const root=el("visual");
+  root.replaceChildren();
+  if(!area.example){
+    const first=area.allCount, twice=2*area.evenZCount, maximum=Math.max(1,first,twice);
+    [[first,"A",84],[twice,"2B",161]].forEach(([value,title,y],i)=>{
+      svg(root,"text",{x:12,y:y+6},title);
+      svg(root,"rect",{x:59,y:y-14,width:270,height:28,rx:4,fill:"#cde4d9"});
+      svg(root,"rect",{x:59,y:y-14,width:270*value/maximum,height:28,rx:4,fill:i?"#366c81":"#008669"});
+      svg(root,"text",{x:344,y:y+6},num(value));
+    });
+    text("caption",t("All triples (A) compared with twice the even-z count (2B)","Total de triplos (A) e o dobro dos que têm z par (2B)"));
+    return;
+  }
+  const [a,b,c]=area.example;
+  const ratio=x=>{const [top,bottom=1]=x.split("/");return Number(top)/Number(bottom)};
+  const short=ratio(a)<ratio(b);
+  const fraction=short?ratio(a)/ratio(b):ratio(b)/ratio(a);
+  const height=Math.min(185,276*fraction), width=Math.min(276,185/fraction);
+  const scale=Math.max(96,height), x=224-width/2, bottom=119+scale/2, top=bottom-scale;
+  const path="M"+x+" "+top+"V"+bottom+"h"+width+"Z";
+  svg(root,"path",{d:path,fill:"#b8e3cc",stroke:"#006a57","stroke-width":3,"stroke-linejoin":"round"});
+  svg(root,"path",{d:"M"+x+" "+(bottom-18)+"h18v18",stroke:"#006a57",fill:"none","stroke-width":2});
+  const compact=[a,b,c].some(side=>side.length>7);
+  const labels=compact?["a","b","c"]:[a,b,c];
+  svg(root,"text",{x:x-12,y:126,"text-anchor":"end"},labels[short?0:1]);
+  svg(root,"text",{x:224,y:bottom+26,"text-anchor":"middle"},labels[short?1:0]);
+  svg(root,"text",{x:243,y:98,"text-anchor":"middle"},labels[2]);
+  svg(root,"text",{x:x+width*.34,y:bottom-scale*.2,"text-anchor":"middle",class:"big"},num(area.area));
+  text("caption",(height<96?t("Schematic · ","Esquema · "):"")+
+    (compact?t("See exact lengths below","Vê os comprimentos exatos abaixo"):
+    t("Area","Área")+" = "+a+" × "+b+" ÷ 2 = "+num(area.area)));
+}
+function renderArea(){
+  if(!area)return;
+  const {isCongruent:yes,area:n,squareFreeArea:m,scale,allCount,evenZCount,example}=area;
+  text("answer",yes?t("Area "+num(n)+" is possible","A área "+num(n)+" é possível"):
+     t("Area "+num(n)+" is impossible","A área "+num(n)+" é impossível"));
+  el("icon").classList.toggle("no",!yes);
+  text("icon",yes?"✓":"×");
+  text("reason",!yes?
+    t("Tunnell’s counts rule out rational sides. This conclusion needs no BSD assumption.",
+      "As contagens de Tunnell excluem lados racionais. Esta conclusão é independente de BSD."):
+    example?t("An exact set of side lengths confirms the result independently of BSD.",
+              "Um exemplo com comprimentos exatos confirma este resultado independentemente de BSD."):
+    t("The counts agree. Existence follows from Tunnell’s theorem and rank BSD. The limited search found no example.",
+      "As contagens satisfazem o teste. A existência resulta do teorema de Tunnell e da igualdade dos postos de BSD. A procura limitada não encontrou um exemplo."));
+  text("reduced",num(n)+" = "+num(scale)+"² × "+num(m));
+  text("counts","A = "+num(allCount)+" · B = "+num(evenZCount));
+  text("compare",num(allCount)+(yes?" = ":" ≠ ")+"2 × "+num(evenZCount));
+  text("equation",(m%2?"2x² + y² + 8z²":"8x² + 2y² + 16z²")+" = "+num(m));
+  el("examples").hidden=!example;
+  el("sides").replaceChildren();
+  if(example)example.forEach((v,i)=>{
+    const row=document.createElement("li"),code=document.createElement("code");
+    code.textContent="abc"[i]+" = "+v;
+    row.append(code);el("sides").append(row);
+  });
+  document.querySelectorAll(".choice button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.textContent)===n)));
+  drawGraph();
+  el("result").hidden=el("areaGraph").hidden=false;
+}
+async function test(n){
+  const id=++pending;
+  text("areaError","");
+  el("result").setAttribute("aria-busy","true");
+  try{
+    const data=await load("area/"+n);
+    if(id!==pending)return;
+    area=data;
+    renderArea();
+  }catch{
+    if(id!==pending)return;
+    area=null;
+    el("result").hidden=el("areaGraph").hidden=true;
+    text("areaError",failure());
+  }finally{if(id===pending)el("result").removeAttribute("aria-busy")}
+}
+function drawCurve(){
+  const root=el("plot");
+  const X=x=>206+18*x, Y=y=>120-3.85*y;
+  svg(root,"path",{d:"M0 120H430 M206 0V245",stroke:"#81afa5",fill:"none"});
+  for(const sign of [-1,1]){
+    let path="",move=true;
+    for(let i=-11000;i<=12000;i++){
+      const x=i/1000,f=4*x*x*x-3*x*x-316*x+1156;
+      if(f<0){move=true;continue}
+      const y=(-x+sign*Math.sqrt(f))/2;
+      if(Y(y)<0||Y(y)>245){move=true;continue}
+      path+=(move?"M":"L")+X(x).toFixed(2)+" "+Y(y).toFixed(2);
+      move=false;
+    }
+    svg(root,"path",{d:path,fill:"none",stroke:"#006a57","stroke-width":2.5});
+  }
+  for(const [x,y] of [[4,3],[5,-2],[6,-1],[8,7]]){
+    svg(root,"circle",{cx:X(x),cy:Y(y),r:6,fill:"#ef975e",stroke:"#632914","stroke-width":1.5});
+  }
+}
+function renderCurve(){
+  if(!curve)return;
+  const c=curve;
+  text("lo","≥ "+c.algebraicRankLower);
+  text("hi","≤ "+c.analyticRankUpper);
+  const apply=el("useBsd").checked;
+  text("rank",apply?"= "+c.rankAssumingBsd:t("Undetermined","Indeterminado"));
+  text("interpretation",apply?
+    t("BSD equates the two ranks. The L-function vanishes to order four at 1, so L″(E, 1) is exactly zero. No rounding threshold is needed.",
+      "BSD iguala os dois postos. A função L anula-se com ordem quatro em 1. Logo, L″(E, 1) é exatamente zero, sem depender de arredondamentos."):
+    t("The four points give a lower bound for one quantity. The fourth derivative gives an upper bound for a different quantity. These calculations alone leave both 2 and 4 possible for the analytic rank.",
+      "Os quatro pontos dão um limite inferior para uma grandeza. A quarta derivada dá um limite superior para outra. Só com estes cálculos, tanto 2 como 4 continuam a ser possíveis para o posto analítico."));
+  text("bounds",apply?c.algebraicRankLower+t(" ≤ algebraic rank = analytic rank ≤ "," ≤ posto algébrico = posto analítico ≤ ")+c.analyticRankUpper:t("Two separate bounds","Dois limites independentes"));
+  text("matrix",c.independenceRows.join("\n")+"\n\n"+c.firstCoefficients.join(", "));
+  text("interval",num(c.completedFourthLower)+" < Λ⁽⁴⁾(1) < "+num(c.completedFourthUpper)+" · "+
+      num(c.coefficients)+t(" coefficients · "," coeficientes · ")+num(c.intervals)+t(" intervals"," intervalos"));
+  el("curveResult").hidden=false;
+  text("curveError","");
+}
+el("useBsd").onchange=renderCurve;
+let calculating=false;
+async function navigate(){
+  const route=location.hash==="#proof"?"proof":location.hash==="#area"?"area":"curve";
+  for(const view of document.querySelectorAll("main section"))view.hidden=view.id!==route;
+  document.querySelectorAll("nav a").forEach(link=>{
+    if(link.hash==="#"+route){link.setAttribute("aria-current","page");document.title=link.textContent+" · RankLens"}
+    else link.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+  if(route==="curve"&&!curve&&!calculating){
+    calculating=true;
+    text("curveError",t("Computing bounds…","A calcular os limites…"));
+    try{curve=await load("curve");renderCurve()}
+    catch{text("curveError",failure())}
+    finally{calculating=false}
+  }
+}
+el("language").onclick=()=>{
+  pt=!pt;
+  document.documentElement.lang=pt?"pt-PT":"en";
+  el("language").lang=pt?"en":"pt-PT";
+  text("language",pt?"EN":"PT");
+  labelNodes.forEach(node=>node.textContent=pt?node.dataset.pt:node.dataset.en);
+  renderArea();renderCurve();renderProof();navigate();
+};
+el("test").onsubmit=e=>{e.preventDefault();test(el("n").valueAsNumber)};
+document.querySelectorAll(".choice button").forEach(b=>b.onclick=()=>{
+  el("n").value=b.textContent;
+  test(el("n").valueAsNumber);
+});
+window.addEventListener("hashchange",navigate);
+drawCurve();navigate();test(6);
+if(navigator.language.toLowerCase().startsWith("pt"))el("language").click();
+load("proof").then(result=>{proof=result}).catch(()=>{proofError=true}).finally(renderProof);
+</script>
+</body>
+</html>

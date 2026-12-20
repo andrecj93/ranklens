@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultRunWorkingDirectory>false</EnableDefaultRunWorkingDirectory>
+    <Version>0.1.0</Version>
+    <Description>Replay the Lean rank proof and explore exact arithmetic on elliptic curves over the rationals.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Index.html" />
+    <InternalsVisibleTo Include="RankLens.Tests" />
+  </ItemGroup>
+</Project>

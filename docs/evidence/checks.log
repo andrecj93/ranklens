@@ -1,0 +1,81 @@
+SHA-256 OK  13da703ca49ddd72d4c15e900abb12a7814aae1aeb587e7a3aa1ab32c53cca3f  BSD-challenge.ndjson
+SHA-256 OK  f66afb7644f13b6a445796484080d253efd4f4417edd397941f5989379419e7e  BSD-solution.ndjson
+SHA-256 OK  4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06  con-leche
+SHA-256 OK  ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  con-ron
+Running con-leche --verified --jobs=2 BSD-challenge.ndjson
+con-leche: stats: phases: parse 0.6s (index 0.0s), check 7.7s
+con-leche: stats: check pool: 7.747s wall, 2 workers, 41481 records, busy 15.470s (99.8%); tail 0.003s after the last start, 2 busy then, 0.000s worker-time in it (1.5%)
+con-leche: stats: peak RSS 0.37 GiB
+con-leche: not implemented yet: use of the sorryAx axiom in value of WeierstrassCurve.Affine.Rat.weakBSD [at theorem WeierstrassCurve.Affine.Rat.weakBSD, fold position 41480] (--verified) t=8.4s
+Running con-leche --verified --jobs=5 --progress=10% --compare BSD-challenge.ndjson BSD-solution.ndjson
+con-leche: accepted 41487 declarations, 1 axioms justified by the solution BSD-solution.ndjson (457755 declarations accepted) (--verified)
+con-leche: theorem WeierstrassCurve.Affine.Rat.weakBSD justified by the solution
+
+con-leche: reading BSD-challenge.ndjson
+con-leche: reading BSD-solution.ndjson
+con-leche: checking: 457755 declarations on 5 workers t=19.3s
+con-leche: check 45776 (10%) t=22.9s busy=4/5
+con-leche: check 91551 (20%) t=29.9s busy=4/5
+con-leche: check 137327 (30%) t=40.5s busy=4/5
+con-leche: check 183102 (40%) t=52.6s busy=4/5
+con-leche: check 228878 (50%) t=75.1s busy=4/5
+con-leche: check 274653 (60%) t=97.1s busy=4/5
+con-leche: check 320429 (70%) t=108.4s busy=4/5
+con-leche: check 366204 (80%) t=115.5s busy=4/5
+con-leche: check 411980 (90%) t=123.5s busy=4/5
+con-leche: check 457755 (100%) t=134.2s busy=0/5
+con-leche: check done: 457755 declarations t=134.3s (check 114.9s)
+con-leche: done: parse 19.3s, check 114.9s, 5 workers t=134.3s
+con-leche: stats: phases: parse 19.3s (index 0.8s), check 114.9s
+con-leche: stats: check pool: 114.953s wall, 5 workers, 457755 records, busy 573.545s (99.7%); tail 0.161s after the last start, 5 busy then, 0.137s worker-time in it (17.0%)
+con-leche: stats: peak RSS 7.10 GiB
+con-leche: checking: 41487 declarations on 5 workers t=135.5s
+con-leche: check 4149 (10%) t=135.7s busy=4/5
+con-leche: check 8298 (20%) t=135.9s busy=4/5
+con-leche: check 12447 (30%) t=136.1s busy=4/5
+con-leche: check 16595 (40%) t=136.3s busy=4/5
+con-leche: check 20744 (50%) t=136.6s busy=4/5
+con-leche: check 24893 (60%) t=137.0s busy=4/5
+con-leche: check 29041 (70%) t=137.4s busy=4/5
+con-leche: check 33190 (80%) t=137.8s busy=4/5
+con-leche: check 37339 (90%) t=138.3s busy=4/5
+con-leche: check 41487 (100%) t=138.9s busy=0/5
+con-leche: check done: 41487 declarations t=138.9s (check 3.4s)
+con-leche: done: parse 135.5s, check 3.4s, 5 workers t=138.9s
+con-leche: stats: phases: parse 135.5s (index 0.2s), check 3.4s
+con-leche: stats: check pool: 3.416s wall, 5 workers, 41487 records, busy 16.750s (98.0%); tail 0.076s after the last start, 5 busy then, 0.099s worker-time in it (25.9%)
+con-leche: stats: peak RSS 7.10 GiB
+Running con-ron --verified --jobs=5 --progress=10% --compare BSD-challenge.ndjson BSD-solution.ndjson
+con-ron: accepted 41487 declarations, 1 axioms justified by the solution BSD-solution.ndjson (457755 declarations accepted) (--verified)
+con-ron: theorem WeierstrassCurve.Affine.Rat.weakBSD justified by the solution
+
+con-ron: reading BSD-challenge.ndjson
+con-ron: reading BSD-solution.ndjson
+con-ron: parse done: 457755 fold records — the file's 457755, 0 built-in prelude records synthesised; store 162015442 expression, 10517 level, 2977223 name nodes t=55.574s (parse 55.574s)
+con-ron: checking: 457755 declarations on 5 workers t=55.574s
+con-ron: check 45776 (10%) t=57.566s
+con-ron: check 91551 (20%) t=61.374s
+con-ron: check 137327 (30%) t=67.298s
+con-ron: check 183102 (40%) t=74.174s
+con-ron: check 228878 (50%) t=86.466s
+con-ron: check 274653 (60%) t=98.341s
+con-ron: check 320429 (70%) t=104.191s
+con-ron: check 366204 (80%) t=107.670s
+con-ron: check 411980 (90%) t=111.847s
+con-ron: check 457755 (100%) t=117.825s
+con-ron: check done: 457755 declarations t=117.835s (check 62.261s)
+con-ron: done: parse 55.574s, check 62.261s, 5 workers t=117.835s
+con-ron: parse done: 41487 fold records — the file's 41487, 0 built-in prelude records synthesised; store 162015442 expression, 10517 level, 2977223 name nodes t=118.431s (parse 118.431s)
+con-ron: checking: 41487 declarations on 5 workers t=118.431s
+con-ron: check 4149 (10%) t=118.506s
+con-ron: check 8298 (20%) t=118.609s
+con-ron: check 12447 (30%) t=118.698s
+con-ron: check 16595 (40%) t=118.825s
+con-ron: check 20744 (50%) t=118.973s
+con-ron: check 24893 (60%) t=119.209s
+con-ron: check 29041 (70%) t=119.392s
+con-ron: check 33190 (80%) t=119.620s
+con-ron: check 37339 (90%) t=119.893s
+con-ron: check 41487 (100%) t=120.283s
+con-ron: check done: 41487 declarations t=120.291s (check 1.860s)
+con-ron: done: parse 118.431s, check 1.860s, 5 workers t=120.291s
