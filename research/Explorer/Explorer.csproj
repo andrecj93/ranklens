@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="template.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Dynamics/examples.json;../Dynamics/direction-64-97.json;../Dynamics/radius.json;../Search/results/summary.json;../Grid/reference/catalog-bench.json" Link="reports/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Crosscheck/report.json" Link="reports/crosscheck.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

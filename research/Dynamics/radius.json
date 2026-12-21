@@ -1,0 +1,111 @@
+{
+  "boxLimit": 60,
+  "distinctCandidatePairs": 9690470,
+  "distinctPositiveF": 308544,
+  "uniquePairsWithPositiveF": 624876,
+  "uniquePairsWithPositiveIntegerF": 21780,
+  "bothVerticalOrdersWhenHorizontalComponentsTie": {
+    "candidates": 9852264,
+    "strictlyPositiveF": 633332,
+    "strictlyPositiveIntegerF": 22432,
+    "zeroF": 28,
+    "nonnegativeF": 633360,
+    "nonnegativeIntegerF": 22460
+  },
+  "publishedCandidates": 10614734,
+  "publishedCandidateCountReproduced": false,
+  "results": [
+    {
+      "f": 0,
+      "measured": 28,
+      "published": 28,
+      "sharedWithF0": 28,
+      "clusterSizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        7,
+        7
+      ]
+    },
+    {
+      "f": 10,
+      "measured": 22,
+      "published": 22,
+      "sharedWithF0": 0,
+      "clusterSizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "f": 175,
+      "measured": 26,
+      "published": 26,
+      "sharedWithF0": 0,
+      "clusterSizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "f": 875,
+      "measured": 18,
+      "published": 18,
+      "sharedWithF0": 0,
+      "clusterSizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "waterlooSha256": "74884405de14aa70daea108a6f36454712293d953337edb677126ba5f39cb91d",
+  "signsSha256": "8dba97154a5866f534ddf0ebbf3ba1e84d7e0851879916ea7570c4a8dc1ccbde",
+  "icarmSha256": "8bf7b755b71376b1c2e14375d77fa15b91898613ac1351cf99c064771f1e08c9",
+  "referenceSnapshot": true,
+  "icarmUrl": "https://elliptic-rank.icarm.cloud/database.json",
+  "icarmAcknowledgement": "ICARM, supported by U.S. National Science Foundation Grant DMS 2425401",
+  "waterlooRows": 15003,
+  "icarmRows": 9129,
+  "matched": 145,
+  "equalPublishedMinimum": 144,
+  "checkedCoordinatesInMatchedLists": 5047,
+  "paritySelections": 1178,
+  "paritySelectionsMatched": 1,
+  "paritySelectionsAlreadyCovered": 1,
+  "paritySelectionsNotCoveredHere": 1177,
+  "watch": [
+    {
+      "sourceLine": 248,
+      "matched": false,
+      "icarmId": null
+    },
+    {
+      "sourceLine": 14883,
+      "matched": false,
+      "icarmId": null
+    },
+    {
+      "sourceLine": 14913,
+      "matched": false,
+      "icarmId": null
+    },
+    {
+      "sourceLine": 14914,
+      "matched": false,
+      "icarmId": null
+    },
+    {
+      "sourceLine": 14992,
+      "matched": false,
+      "icarmId": null
+    }
+  ],
+  "differingMinima": [
+    {
+      "sourceLine": 441,
+      "icarmId": 6378,
+      "waterloo": 16,
+      "icarm": 19
+    }
+  ],
+  "evidence": {
+    "sourceLine": 441,
+    "icarmId": 6378,
+    "url": "https://elliptic-rank.icarm.cloud/curve/6378",
+    "originalFinder": "ercumentyildirim (Layr challenge)",
+    "icarmSubmitter": "apkorte",
+    "oldMinimum": 16,
+    "parityMinimum": 17,
+    "icarmCertifiedMinimum": 19,
+    "extraIcarmIndicesOneBased": [
+      4,
+      5,
+      7
+    ],
+    "extendedCertifiedMinimum": 19,
+    "exactRankKnownByThisCheck": false,
+    "usesBsdForCertificates": false,
+    "bitOrder": "first point on the left",
+    "icarmProof": {
+      "noRootPrime": 13,
+      "columnCount": 19,
+      "matrixRank": 19,
+      "columns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "rows": [
+        {
+          "prime": 23,
+          "root": 11,
+          "bits": "1101001101010101011"
+        },
+        {
+          "prime": 23,
+          "root": 19,
+          "bits": "0110011010100011111"
+        },
+        {
+          "prime": 29,
+          "root": 24,
+          "bits": "0100011011100100100"
+        },
+        {
+          "prime": 47,
+          "root": 13,
+          "bits": "1011100101011011111"
+        },
+        {
+          "prime": 53,
+          "root": 12,
+          "bits": "0110001100110000000"
+        },
+        {
+          "prime": 61,
+          "root": 7,
+          "bits": "1011000100010101101"
+        },
+        {
+          "prime": 67,
+          "root": 38,
+          "bits": "1001011111010110011"
+        },
+        {
+          "prime": 73,
+          "root": 20,
+          "bits": "1011100110001111101"
+        },
+        {
+          "prime": 73,
+          "root": 57,
+          "bits": "1000011100001100111"
+        },
+        {
+          "prime": 83,
+          "root": 40,
+          "bits": "1110110110000110101"
+        },
+        {
+          "prime": 107,
+          "root": 42,
+          "bits": "1000010111111100011"
+        },
+        {
+          "prime": 131,
+          "root": 63,
+          "bits": "0110001010000111000"
+        },
+        {
+          "prime": 139,
+          "root": 19,
+          "bits": "0101011000001110100"
+        },
+        {
+          "prime": 139,
+          "root": 39,
+          "bits": "1111110100011100010"
+        },
+        {
+          "prime": 149,
+          "root": 39,
+          "bits": "0101101100101100010"
+        },
+        {
+          "prime": 151,
+          "root": 48,
+          "bits": "0111001001011110010"
+        },
+        {
+          "prime": 157,
+          "root": 87,
+          "bits": "1011001101001101000"
+        },
+        {
+          "prime": 167,
+          "root": 13,
+          "bits": "0010011110100101000"
+        },
+        {
+          "prime": 173,
+          "root": 117,
+          "bits": "0000111001110011110"
+        }
+      ]
+    },
+    "extendedProof": {
+      "noRootPrime": 13,
+      "columnCount": 19,
+      "matrixRank": 19,
+      "columns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "rows": [
+        {
+          "prime": 23,
+          "root": 11,
+          "bits": "1000000110001111101"
+        },
+        {
+          "prime": 23,
+          "root": 17,
+          "bits": "1001010001111100100"
+        },
+        {
+          "prime": 29,
+          "root": 24,
+          "bits": "0010110010100111001"
+        },
+        {
+          "prime": 59,
+          "root": 25,
+          "bits": "1110001011110001100"
+        },
+        {
+          "prime": 67,
+          "root": 38,
+          "bits": "0100010111100101101"
+        },
+        {
+          "prime": 83,
+          "root": 40,
+          "bits": "1001000001111100010"
+        },
+        {
+          "prime": 97,
+          "root": 37,
+          "bits": "1000001000111110000"
+        },
+        {
+          "prime": 107,
+          "root": 42,
+          "bits": "0010101000111010000"
+        },
+        {
+          "prime": 131,
+          "root": 63,
+          "bits": "1101110101111011001"
+        },
+        {
+          "prime": 139,
+          "root": 19,
+          "bits": "0001110010100101101"
+        },
+        {
+          "prime": 139,
+          "root": 39,
+          "bits": "0010111100000101110"
+        },
+        {
+          "prime": 149,
+          "root": 39,
+          "bits": "0011110000110000111"
+        },
+        {
+          "prime": 151,
+          "root": 48,
+          "bits": "0010110100000000101"
+        },
+        {
+          "prime": 157,
+          "root": 87,
+          "bits": "1011010010010011101"
+        },
+        {
+          "prime": 167,
+          "root": 13,
+          "bits": "1110100101101111001"
+        },
+        {
+          "prime": 167,
+          "root": 65,
+          "bits": "1111001110100001110"
+        },
+        {
+          "prime": 173,
+          "root": 117,
+          "bits": "1000111100010010011"
+        },
+        {
+          "prime": 181,
+          "root": 11,
+          "bits": "1101010100011100001"
+        },
+        {
+          "prime": 191,
+          "root": 27,
+          "bits": "0010101001101011010"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Exact source triads = 472
+Missed by the naive double equality control = 105
+Distinct primitive absolute directions = 1194
+Supported directions = 334
+Observed once = 296
+Observed once with negative sign = 131
+Independent P and Q, predicting at least rank 3 under BSD = 127
+Third independent points confirmed without BSD = 127
+Witnesses at H <= 10000 = 4
+Smallest H among supplied witnesses = 5025

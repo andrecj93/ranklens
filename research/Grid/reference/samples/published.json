@@ -1,0 +1,61 @@
+{
+  "runtime": ".NET 10.0.16",
+  "system": "Debian GNU/Linux 13 (trixie)",
+  "architecture": "X64",
+  "repetitions": 7,
+  "samePairs": true,
+  "count": 1,
+  "grid": {
+    "k": {
+      "x": 352,
+      "y": 404
+    },
+    "h": 5000,
+    "columns": 4824,
+    "domainSize": 46291130,
+    "candidatesChecked": 2565,
+    "filterPrimes": [
+      5,
+      7,
+      13,
+      17,
+      19
+    ],
+    "pairs": [
+      {
+        "u": {
+          "x": 99,
+          "y": -335
+        },
+        "v": {
+          "x": 253,
+          "y": 739
+        },
+        "primitive": true
+      }
+    ]
+  },
+  "exhaustiveCandidates": 46291130,
+  "sieveCandidates": 2565,
+  "medianExhaustiveMs": 292.2064,
+  "medianSieveMs": 1.2906,
+  "ratioOfMedians": 226.41,
+  "exhaustiveMs": [
+    280.1768,
+    504.8402,
+    276.7228,
+    272.6367,
+    293.8423,
+    292.2064,
+    294.0225
+  ],
+  "sieveMs": [
+    1.6772,
+    1.2906,
+    1.1096,
+    0.986,
+    1.5902,
+    1.092,
+    2.7244
+  ]
+}

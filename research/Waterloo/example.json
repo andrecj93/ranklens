@@ -1,0 +1,127 @@
+{
+  "sourceSha256": "74884405de14aa70daea108a6f36454712293d953337edb677126ba5f39cb91d",
+  "rows": 15003,
+  "line": 248,
+  "inputBounds": [
+    16,
+    17
+  ],
+  "conductor": "83962206747367373103297887349399401396917482774",
+  "discriminant": "67001840984399163736431714104820722314740151253652",
+  "pointsChecked": 16,
+  "independentLowerBound": 16,
+  "upperBoundFromWaterloo": 17,
+  "upperBoundRecomputed": false,
+  "localSigns": [
+    {
+      "prime": "2",
+      "sign": 1
+    },
+    {
+      "prime": "3",
+      "sign": 1
+    },
+    {
+      "prime": "7",
+      "sign": 1
+    },
+    {
+      "prime": "19",
+      "sign": 1
+    },
+    {
+      "prime": "105215797929031795868794345049372683454783813",
+      "sign": 1
+    }
+  ],
+  "realSign": -1,
+  "rootNumber": -1,
+  "analyticParity": "odd",
+  "lowerBoundUsingBsd": 17,
+  "rankUsingBsdAndPublishedUpperBound": 17,
+  "extraIndependentPointsImplied": 1,
+  "extraPointCoordinatesFound": false,
+  "formalProofReplayedHere": false,
+  "witnesses": [
+    {
+      "prime": 53,
+      "root": 21,
+      "bits": "1000010001110010"
+    },
+    {
+      "prime": 53,
+      "root": 29,
+      "bits": "1110011010110011"
+    },
+    {
+      "prime": 61,
+      "root": 27,
+      "bits": "0010010101000110"
+    },
+    {
+      "prime": 67,
+      "root": 2,
+      "bits": "0101110110100101"
+    },
+    {
+      "prime": 73,
+      "root": 10,
+      "bits": "0100011000011111"
+    },
+    {
+      "prime": 73,
+      "root": 56,
+      "bits": "1000011001011000"
+    },
+    {
+      "prime": 79,
+      "root": 58,
+      "bits": "1001001101111100"
+    },
+    {
+      "prime": 83,
+      "root": 79,
+      "bits": "0010000010001100"
+    },
+    {
+      "prime": 89,
+      "root": 42,
+      "bits": "1110001111010110"
+    },
+    {
+      "prime": 101,
+      "root": 1,
+      "bits": "0000111011000101"
+    },
+    {
+      "prime": 101,
+      "root": 88,
+      "bits": "0000010101011001"
+    },
+    {
+      "prime": 109,
+      "root": 68,
+      "bits": "0101100110000001"
+    },
+    {
+      "prime": 109,
+      "root": 71,
+      "bits": "0110010011111000"
+    },
+    {
+      "prime": 139,
+      "root": 87,
+      "bits": "1001010110100001"
+    },
+    {
+      "prime": 149,
+      "root": 88,
+      "bits": "1111100000111010"
+    },
+    {
+      "prime": 157,
+      "root": 90,
+      "bits": "0101101001010001"
+    }
+  ]
+}

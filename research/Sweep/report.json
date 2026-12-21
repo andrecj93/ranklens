@@ -1,0 +1,19 @@
+{
+  "complete": true,
+  "rowsChecked": 15003,
+  "totalRows": 15003,
+  "pointsChecked": 277544,
+  "improvedLowerBoundsUsingBsd": 1178,
+  "unchangedLowerBounds": 13825,
+  "independenceChecksAttempted": 1178,
+  "independenceCertifiedLocally": 1178,
+  "certifiedViaMod2": 1076,
+  "certifiedViaMod3": 102,
+  "independenceFromWaterlooOnImprovedRows": 0,
+  "exactUsingPublishedUpperBound": 1,
+  "sourceSha256": "74884405de14aa70daea108a6f36454712293d953337edb677126ba5f39cb91d",
+  "inputSignsSha256": "8dba97154a5866f534ddf0ebbf3ba1e84d7e0851879916ea7570c4a8dc1ccbde",
+  "rootNumbersAreExternal": true,
+  "proofReplayedHere": false,
+  "additionalPointsConstructed": 0
+}

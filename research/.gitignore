@@ -1,0 +1,10 @@
+bin/
+obj/
+__pycache__/
+*.gz
+resultados.html
+*.pdf
+apendice.txt
+lista.csv
+database.json
+RankLensLab.html

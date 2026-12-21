@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Waterloo/Waterloo.csproj" />
+  <Project Path="Sweep/Sweep.csproj" />
+  <Project Path="Crosscheck/Crosscheck.csproj" />
+  <Project Path="Dynamics/Dynamics.csproj" />
+  <Project Path="Grid/Grid.csproj" />
+  <Project Path="Explorer/Explorer.csproj" />
+  <Project Path="Search/Search.csproj" />
+  <Project Path="Waves/Waves.csproj" />
+</Solution>

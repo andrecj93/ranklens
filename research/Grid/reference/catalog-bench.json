@@ -1,0 +1,23 @@
+{
+  "runtime": ".NET 10.0.16",
+  "system": "Debian GNU/Linux 13 (trixie)",
+  "architecture": "X64",
+  "repetitions": 3,
+  "samePairs": true,
+  "matched": 472,
+  "distinctOutputVectors": 466,
+  "h": 5000,
+  "unrestrictedPairs": 504,
+  "exhaustiveCandidates": 17617375542,
+  "sieveCandidates": 4324205,
+  "exhaustiveMs": [
+    105580.231,
+    103664.7588,
+    105678.3409
+  ],
+  "sieveMs": [
+    342.7202,
+    329.1474,
+    322.7182
+  ]
+}
