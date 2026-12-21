@@ -91,22 +91,30 @@ dotnet run -c Release --no-build -- --radius-test
 
 This separate command enumerates the [box in Bustamante and Hayat, section 7, equations (50) and (51)](https://arxiv.org/pdf/1210.2036#page=16) using integer arithmetic. It tests whether the zero-F catalogue can simply be reused for exact classification after a change in $F=1/R^2$, with R the deformation radius. The Fourier domain is a periodic square. Every participating wave $(k,l)$ satisfies $0<k\le60$ and $-60\le l\le60$. Require $U+V=K$ and nonzero interaction coefficients by excluding collinear pairs and equal squared norms.
 
-We keep one representative of an unordered input pair by requiring $k_1\le k_2$ and breaking ties with $l_1<l_2$. Common integer multiples and reflected waves are included whenever they give distinct triples under that convention. In particular, this differs from the primitive, reflection-reduced catalogue used in the Waves study at H = 5000. For each of the 9,690,470 candidate pairs the solver checks the direct denominator-cleared equation against $N_0+F[x(s-r)+y(s-q)]$ at four parameter values. It enumerates each parameter independently of the results for the others.
+We keep one representative of an unordered input pair by requiring $k_1\le k_2$ and breaking ties with $l_1<l_2$. Common integer multiples and reflected waves are included whenever they give distinct triples under that convention. In particular, this differs from the primitive, reflection-reduced catalogue used in the Waves study at H = 5000. For each parameter $F=p/d$ the solver multiplies the three frequency denominators by d and checks the resulting integer identity against $d(dN_0+p[x(s-r)+y(s-q)])$. This covers the fractional example $590/3$ without rounding. The computation keeps separate sets at the ten parameter values listed in [section 7](https://arxiv.org/pdf/1210.2036#page=17).
 
-| F | Exact triples in the paper | Exact triples recomputed | Also exact at F = 0 |
+| F | Published | Unordered inputs | Both vertical orders on horizontal ties |
 |---:|---:|---:|---:|
 | 0 | 28 | 28 | 28 |
-| 10 | 22 | 22 | 0 |
-| 175 | 26 | 26 | 0 |
-| 875 | 18 | 18 | 0 |
+| 10 | 22 | 22 | 24 |
+| 175 | 26 | 26 | 26 |
+| 250 | 20 | 20 | 22 |
+| 1,075 | 20 | 20 | 22 |
+| 50 | 20 | 20 | 20 |
+| 475 | 20 | 20 | 20 |
+| 986 | 16 | 16 | 18 |
+| 590/3 | 12 | 12 | 12 |
+| 875 | 18 | 18 | 18 |
 
-Two triples belong to the same connected component if they are linked by a chain of shared wave vectors. At F = 875 we also reproduce the component structure in Figure 7, with eight singletons, one pair and one group of eight. These are counts of triples, not counts of modes. The study checks the four per-parameter counts and that connectivity. We do not reproduce the article's aggregate search count of 10,614,734 candidates. Under our explicit ordering and box constraints, even before removing degeneracies there are at most $900\times 10\,981=9\,882\,900$ candidates. The difference in aggregate counting is unresolved.
+The unordered convention reproduces all ten individual counts. For F = 10 the two tied examples are $(1,-7)+(1,3)=(2,-4)$ and $(1,-3)+(1,7)=(2,4)$. In the first example, the frequency equation reduces to $1/60+1/20=2/30$. Reversing the inputs in each example adds two records to the count without adding another interaction.
 
-The command returns a JSON object with `boxLimit`, `distinctCandidatePairs` and `results`. Each result includes `f`, `measured`, `published`, `sharedWithF0` and `clusterSizes`. The test stops with an error on a discrepancy in the dispersion identity, selected counts, overlap or the F = 875 component sizes. It does not evolve amplitudes for finite F.
+None of the positive-F sets shares an exact triple with the set at F = 0. Two triples belong to the same connected component if they are linked by a chain of shared wave vectors. At F = 875 we also reproduce the component structure in Figure 7, with eight singletons, one pair and one group of eight. These are counts of triples. The test does not evolve amplitudes at finite F.
+
+The command keeps the original four examples in `results` for compatibility. The [JSON report](radius.json) adds `conventionStudy` for all ten examples, `tiedExamplesAtF10` for the two explicit triples and `candidateAccounting` for the bounds below. The test checks the dispersion identity, both conventions, the tied examples, the disjointness with F = 0, the F = 875 component sizes and the aggregates.
 
 ## JSON contract for the dynamics runs
 
-Standard output is always an array on success, including for a single custom input. Each case includes `id`, `u`, `v`, `k`, `a`, `b`, `doubleResidual`, `roundoffTolerance`, `directAccepted`, `toleranceAccepted`, `exactAccepted`, `detunedForAnyPositiveF`, `maxEnergyDrift`, `maxRelativeEnstrophyDrift`, `maxAmplitudeError` and `samples`. The 41 samples give dimensionless `t` (τ in steps of 0.1), energy fractions `e1`, `e2`, `e3`, independent `analyticE3`, omitted-coupling `droppedE3`, and the two selection controls `directE3` and `toleranceE3`.
+The default dynamics run, `--test` and a custom triad each produce an array on success. The separate `--radius-test` command produces an object. Each case includes `id`, `u`, `v`, `k`, `a`, `b`, `doubleResidual`, `roundoffTolerance`, `directAccepted`, `toleranceAccepted`, `exactAccepted`, `detunedForAnyPositiveF`, `maxEnergyDrift`, `maxRelativeEnstrophyDrift`, `maxAmplitudeError` and `samples`. The 41 samples give dimensionless `t` (τ in steps of 0.1), energy fractions `e1`, `e2`, `e3`, independent `analyticE3`, omitted-coupling `droppedE3`, and the two selection controls `directE3` and `toleranceE3`.
 
 The `--test` option checks the reference values at τ = 2, a positive control for direct equality, sign reversal, input order, a large rescaling and invalid inputs. It reports status on standard error and produces the default JSON on standard output. Invalid inputs return a nonzero process status.
 
@@ -120,3 +128,24 @@ For each retained combination the cleared frequency equation is linear in F. We 
 | Keep both vertical orders when the horizontal components tie | 9,852,264 | 633,332 | 22,432 |
 
 Adding the 28 triples at F = 0 to the second row gives 633,360 and 22,460. These coincide with the two subtotals the article describes as positive. This arithmetic explains how to reproduce the figures under a different convention. It does not establish how the original implementation counted them. Neither convention reproduces the published 10,614,734 raw candidates. Multi-parameter counts use positive horizontal components and include both vertical reflections and all scales, as documented above.
+
+Of the 308,544 distinct positive parameters, 4,215 have at least one triple with equal horizontal inputs. Counting both orders for such ties changes four of the ten individual results above. Consequently the convention that matches the two subtotals after including zero cannot explain all the observations together.
+
+### Bound on the total number of candidates
+
+Section 3 discusses the ordering $0<k_1\le k_2\le k_3$ for counting physically different solutions. Section 7 sets the box but gives no implementation of its search. For the ordering just stated, fixing $k_3=j$ gives $\lfloor j/2\rfloor$ horizontal input pairs. Fixing $l_3=m$ gives $121-|m|$ vertical input pairs. The counts before imposing any nonzero-interaction constraints are therefore
+
+$$
+\sum_{j=2}^{60}\lfloor j/2\rfloor=900,\qquad
+\sum_{m=-60}^{60}(121-|m|)=10\,981.
+$$
+
+Even keeping both vertical orders when the horizontal inputs tie, this permits at most $900\times10\,981=9\,882\,900$ pairs. The article's total exceeds this bound by **731,834**. With no ordering condition on the two inputs there are $1,770\times10,981=19,436,370$ ordered pairs before exclusions. Of these, $30\times61=1,830$ have identical inputs. Pairing every other record with its reversal gives $(19,436,370+1,830)/2=9,719,100$ unordered pairs, including the identical inputs. Excluding collinearity and equal norms removes 28,630, including all identical inputs.
+
+| Convention | Before exclusions | Nonzero interaction coefficients |
+|---|---:|---:|
+| Unordered, identical inputs allowed at first | 9,719,100 | 9,690,470 |
+| Horizontal order only, both vertical orders on ties | 9,882,900 | 9,852,264 |
+| All ordered inputs | 19,436,370 | 19,380,940 |
+
+The two input orders of a generic pair are distinct. The code counts both by symmetry in the final row. None of these conventions reproduces the reported 10,614,734 candidates. The original implementation would be needed to distinguish a different counting domain from a reporting discrepancy.

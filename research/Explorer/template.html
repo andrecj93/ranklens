@@ -111,7 +111,7 @@ footer a{display:inline-block} label[for=t]{display:block;color:#e4f2f4;margin-t
 <p>Usámos uma interação isolada do modelo de Charney–Hasegawa–Mima, com F = 0, sem forçamento. O tempo é adimensional. O estado inicial foi escolhido para permitir comparar o cálculo em C# com uma solução analítica. Só o teste da ressonância usa inteiros exatos. O gráfico apresenta valores de uma integração numérica.</p>
 <p>O resultado não mede o rendimento de um reator nem prevê o estado da atmosfera. Quando alterámos o parâmetro físico F, na grelha de limite 60, as combinações exatas mudaram.</p>
 <div id="radius" class="rows"></div>
-<p class="muted" style="margin-top:12px">Reproduzimos as quatro contagens e os 308 544 valores positivos distintos de F. Dois subtotais coincidem se contarmos também F = 0 e ambas as ordens em caso de empate horizontal. O total bruto de candidatos difere do artigo.</p>
+<p class="muted" style="margin-top:12px">Reproduzimos as dez contagens e os 308 544 valores positivos distintos de F. Dois subtotais coincidem se contarmos também F = 0 e ambas as ordens em caso de empate horizontal. O total bruto de candidatos difere do artigo.</p>
 </details>
 </section>
 </article>
@@ -268,7 +268,7 @@ modes.forEach((b,i)=>b.onclick=()=>{
   energy();
 });
 el('t').oninput=energy;el('wave').onchange=energy;energy();
-el('radius').innerHTML=lab.radius.results.map(r=>'<div class="row"><span>F = '+r.f+'</span><b>'+r.measured+' combinações</b></div>').join('');
+el('radius').innerHTML=lab.radius.conventionStudy.map(r=>'<div class="row"><span>F = '+r.numerator+(r.denominator===1?'':'/'+r.denominator)+'</span><b>'+r.uniquePairs+' combinações</b></div>').join('');
 const g=lab.grid;
 function median(ms){return [...ms].sort((a,b)=>a-b)[Math.floor(ms.length/2)]/1000}
 el('full').textContent=decimal(median(g.exhaustiveMs),2)+' s';

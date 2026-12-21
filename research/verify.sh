@@ -6,7 +6,7 @@ archive="${1:?Pass the compressed Waterloo archive as the first argument}"
 appendix="${2:?Pass the text extracted from Hayat et al. as the second argument}"
 out="$(mktemp -d)"
 trap 'rm -rf -- "$out"' EXIT
-for project in Waterloo Sweep Waves Explorer Crosscheck Grid Dynamics Search; do
+for project in Waterloo Sweep Waves Explorer Crosscheck Grid Dynamics Search Plasma; do
   dotnet build "$project" -c Release -m:1 --disable-build-servers
 done
 function ranklens_run() {
@@ -30,6 +30,20 @@ ranklens_run Waves audit "$appendix" Waves/witnesses.tsv "$out/observed"
 diff -r Waves/reference "$out/observed"
 ranklens_run Grid test
 ranklens_run Grid catalog "$appendix"
+ranklens_run Plasma audit Plasma > "$out/plasma.json"
+ranklens_run Plasma export Plasma "$out/plasma.html"
+ranklens_run Plasma predict 1 -4 1 2 101 100 .01 100 > "$out/off-resonance.json"
+grep -q '"exact": false' "$out/off-resonance.json"
+grep -q '"reviewField": true' "$out/plasma.json"
+ranklens_expect_rejection Plasma predict 1 -4 1 2 1 0 .01 100
+ranklens_expect_rejection Plasma predict 1 -4 2 -8 1 1 .01 100
+ranklens_expect_rejection Plasma predict 1 -4 1 2 1 1 NaN 100
+ranklens_expect_rejection Plasma predict 1 -4 1 2 1 1 .01 -5
+mkdir -p "$out/corrupt/reference"
+sed '0,/"epsilon": 0.01/s//"epsilon": 0.02/' Plasma/reference/field.json > "$out/corrupt/reference/field.json"
+cp Plasma/{holdout,dealiased,stress}.json "$out/corrupt/"
+cp Plasma/reference/stress-frames.json "$out/corrupt/reference/"
+ranklens_expect_rejection Plasma audit "$out/corrupt"
 ranklens_run Dynamics --test > "$out/dynamics.json"
 ranklens_run Dynamics --radius-test > "$out/radius.json"
 cmp Dynamics/radius.json "$out/radius.json"

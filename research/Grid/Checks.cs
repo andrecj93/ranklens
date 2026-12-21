@@ -19,16 +19,18 @@ static class Checks
     }
 
     // Independent full square, no half-plane limits, no finite-width modular arithmetic.
-    static HashSet<Pair> Oracle(Wave k, int h)
+    static HashSet<Pair> Oracle(Wave k, int h, int numerator=0, int denominator=1)
     {
         var found = new HashSet<Pair>();
-        BigInteger s = k.Norm;
+        BigInteger D = denominator;
+        BigInteger s = D*((BigInteger)k.X*k.X+(BigInteger)k.Y*k.Y)+numerator;
         for (int x = -h; x <= h; x++)
         for (int y = -h; y <= h; y++)
         {
             int z = k.X-x, w = k.Y-y;
-            if (Math.Abs(z)>h || Math.Abs(w)>h || x == 0 || z == 0 || x*w == y*z) continue;
-            BigInteger r = x*x+y*y, t = z*z+w*w;
+            if (Math.Abs(z)>h || Math.Abs(w)>h || x == 0 || z == 0 || (long)x*w == (long)y*z) continue;
+            BigInteger r = D*((BigInteger)x*x+(BigInteger)y*y)+numerator;
+            BigInteger t = D*((BigInteger)z*z+(BigInteger)w*w)+numerator;
             if (r==s || t==s || r==t || x*t*s + z*r*s != k.X*r*t) continue;
             var u = new Wave(x,y);
             var v = new Wave(z,w);
@@ -85,7 +87,76 @@ static class Checks
             large.Pairs.All(p=>!p.Primitive || p.U.X!=512 || p.U.Y!=-4096), "Scaled triad failed.");
         Compare(Resonance.Find(new(385,-35),415),Resonance.Find(new(385,-35),415,true));
         return new { passed = true, oracleGrids = small, randomGrids = random, thresholdCases = rows.Length,
-                     knownPairs = two.Pairs.Length, largeScale = 512 };
+                     knownPairs = two.Pairs.Length, largeScale = 512, finite=FiniteChecks() };
+    }
+
+    static object FiniteChecks()
+    {
+        int oracleCount=0;
+        void Crosscheck(Wave k,int h,int n,int d)
+        {
+            var actual=Resonance.FindFinite(k,h,n,d);
+            var full=Resonance.FindFinite(k,h,n,d,true);
+            Compare(actual,full);
+            var expected=Oracle(k,h,n,d);
+            Require(expected.Count==actual.Pairs.Length && expected.SetEquals(actual.Pairs),
+                $"Finite oracle failed at {k}, H={h}, F={n}/{d}");
+            oracleCount++;
+        }
+
+        for(int h=1;h<=8;h++)
+        for(int a=-h;a<=h;a++)
+        for(int b=-h;b<=h;b++)
+        {
+            if(a==0)continue;
+            var k=new Wave(a,b);
+            Compare(Resonance.Find(k,h),Resonance.FindFinite(k,h,0,13));
+            Crosscheck(k,h,1,1);
+            Crosscheck(k,h,875,1);
+            Crosscheck(k,h,590,3);
+        }
+        var rng=new Random(875);
+        for(int i=0;i<512;i++)
+        {
+            int h=rng.Next(1,32);
+            Wave k=new((i%2==0?1:-1)*rng.Next(1,h+1),rng.Next(-h,h+1));
+            Crosscheck(k,h,rng.Next(1,int.MaxValue),rng.Next(1,int.MaxValue));
+        }
+        // Include reduced fractions with denominators divisible by several of the first primes.
+        Crosscheck(new(13,0),17,1,5*7*11*13*17*19*23);
+        Crosscheck(new(17,9),18,590,3);
+        Crosscheck(new(2,-3),5,143,5);
+        var skipped=Resonance.FindFinite(new(2,-3),5,143,5);
+        Require(!skipped.FilterPrimes.Contains(5) && skipped.Pairs.Contains(new(new(1,-5),new(1,2))),
+            "Skipped divisor or equal horizontal tie failed");
+        Wave output=new(3,-4);
+        Pair known=new(new(1,-7),new(2,3));
+        Require(Resonance.FindFinite(output,7,875,1).Pairs.SequenceEqual(new[]{known}) &&
+            !Resonance.FindFinite(output,6,875,1).Pairs.Contains(known) &&
+            !Resonance.FindFinite(output,7,876,1).Pairs.Contains(known) &&
+            Resonance.FindFinite(new(17,9),18,590,3).Pairs.Contains(new(new(3,-9),new(14,18))),
+            "Finite examples failed");
+        Compare(Resonance.FindFinite(output,60,875,1),Resonance.FindFinite(output,60,875*2310,2310));
+        // A dilation by L multiplies F by L². Here L = 1500 and F still fits in int.
+        Require(Resonance.FindFinite(new(4500,-6000),10500,1_968_750_000,1).Pairs
+            .Contains(new(new(1500,-10500),new(3000,4500))),"Finite scaling failed");
+        foreach(var (n,d) in new[]{(-1,1),(1,0),(1,-1),(0,0)})
+        {
+            try { Resonance.FindFinite(output,7,n,d); }
+            catch(ArgumentOutOfRangeException) { continue; }
+            throw new InvalidDataException("Invalid F accepted");
+        }
+        // All positive-horizontal, unordered, nondegenerate triples, including both reflections and scales.
+        var counts=new List<object>();
+        foreach(var (n,d,target) in new[]{(0,1,28),(1,1,6),(10,1,22),(50,1,20),(175,1,26),(590,3,12),
+            (250,1,20),(475,1,20),(875,1,18),(986,1,16),(1075,1,20)})
+        {
+            var all=Resonance.PositiveBox(60,n,d).ToArray();
+            int hits=all.Length;
+            Require(hits==target && all.Distinct().Count()==hits,$"F={n}/{d} count was {hits}, expected {target}.");
+            counts.Add(new{numerator=n,denominator=d,hits});
+        }
+        return new {oracleGrids=oracleCount,boxLimit=60,countByF=counts};
     }
 
     public static object Catalog(string path, int repetitions = 0)

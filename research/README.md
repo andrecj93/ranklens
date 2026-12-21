@@ -2,6 +2,16 @@
 
 Protótipo em C# e .NET 10. Estudo exploratório de 21 de dezembro de 2026. A pergunta é se podemos garantir a existência de um ponto racional independente dos já conhecidos, antes de calcular as suas coordenadas.
 
+## Simulação de plasma
+
+Com o [laboratório de plasma](Plasma/README.md) podes ver quando um modelo simples deixa de ser fiável. Abre o HTML no navegador e escolhe **No limite**. A energia da terceira onda aumenta e depois diminui. O cálculo com apenas três ondas continua a prever uma subida. Os nove ensaios são simulações em duas dimensões, independentes de BSD.
+
+```sh
+dotnet run -c Release --project Plasma -- export Plasma RankLensPlasma.html
+```
+
+O [relatório](Plasma/report.json) mostra também quatro combinações de ondas escolhidas pela pesquisa exata. Com F = 875 há ressonância exata, mas a terceira onda só recebe cerca de 0,00012% da energia inicial até ao instante 300. Com F = 1,01, noutra combinação, recebe 55,59% no instante 100 mesmo sem ressonância exata. As frequências, os vetores e as condições iniciais importam.
+
 ## Laboratório de ondas e pesquisa
 
 O [explorador](Explorer/) mostra a transferência de energia num modelo de três ondas, permite comparar os tempos da pesquisa e consultar o estudo de Waterloo. Cria o ficheiro local com o SDK .NET 10 e abre-o no navegador. Não são necessárias transferências de dados para esta demonstração.
@@ -17,7 +27,7 @@ dotnet run -c Release --project Explorer -- Sweep/signs.tsv Sweep/report.json Wa
 | [Dynamics](Dynamics/README.md) | No exemplo 14, no instante adimensional 2 e com as condições iniciais escolhidas, a terceira onda recebe 45% da energia. A igualdade direta em vírgula flutuante elimina essa interação. Uma tolerância apropriada também a recupera. Não é uma medição num reator. |
 | [Crosscheck](Crosscheck/README.md) | Na linha 441, o ICARM já listava 19 pontos em novembro. Conseguimos acrescentar os pontos n.º 4, 5 e 7 aos 16 de Waterloo e verificar a independência dos 19 sem usar BSD. |
 
-O ganho de velocidade foi medido contra o nosso próprio método exaustivo e apenas para os vetores de saída que constam do artigo. O ensaio não mede o tempo de enumerar todos os vetores de saída possíveis. O teste de raio finito reproduz 308 544 valores positivos distintos do parâmetro F e quatro contagens específicas. Duas contagens agregadas coincidem sob uma convenção diferente e o total bruto de candidatos continua por reconciliar. Ver [detalhes da comparação](Dynamics/README.md#reconciling-the-published-counts).
+O ganho de velocidade foi medido contra o nosso próprio método exaustivo e apenas para os vetores de saída que constam do artigo. O ensaio não mede o tempo de enumerar todos os vetores de saída possíveis. O teste de raio finito reproduz 308 544 valores positivos distintos do parâmetro F e as dez contagens específicas indicadas no artigo. Duas contagens agregadas coincidem sob uma convenção diferente e o total bruto de candidatos continua por reconciliar. Ver [detalhes da comparação](Dynamics/README.md#reconciling-the-published-counts).
 
 ## Resultados de Waterloo
 
@@ -83,13 +93,13 @@ pdftotext -raw -f 8 -l 11 artigo.pdf apendice.txt
 bash verify.sh dados.gz apendice.txt
 ```
 
-Os ficheiros originais ficam nas fontes indicadas. As verificações fixam a versão por SHA-256. Os testes comparam os relatórios com as saídas de referência e rejeitam dados truncados ou inconsistentes. As notas técnicas dos módulos estão em inglês para facilitar a revisão por outros investigadores.
+Os ficheiros originais ficam nas fontes indicadas. As verificações fixam a versão por SHA-256. Os testes comparam os relatórios com as saídas de referência e rejeitam dados truncados ou inconsistentes. Várias notas técnicas estão em inglês para facilitar a revisão por outros investigadores.
 
 O [código tem licença MIT](LICENSE). Os trabalhos e dados de terceiros conservam os seus termos de utilização.
 
 ## Verificar as extensões
 
-A solução `RankLens.Research.slnx` agrupa os oito projetos. Em Linux, depois de obter os dados de Waterloo e o texto do artigo, podes incluir a comparação com a versão corrente do ICARM.
+A solução `RankLens.Research.slnx` agrupa os nove projetos. Em Linux, depois de obter os dados de Waterloo e o texto do artigo, podes incluir a comparação com a versão corrente do ICARM.
 
 ```sh
 curl -fL https://elliptic-rank.icarm.cloud/database.json -o database.json

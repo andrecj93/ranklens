@@ -36,7 +36,9 @@ if (runs.Length!=4||runs.Any(r=>r.GetProperty("samples").GetArrayLength()!=41||
     || cross.GetProperty("evidence").GetProperty("extendedCertifiedMinimum").GetInt32()!=19
     || search.GetProperty("all").GetProperty("directions").GetInt32()!=6483
     || !grid.GetProperty("samePairs").GetBoolean() || grid.GetProperty("matched").GetInt32()!=472
-    || radius.GetProperty("results").GetArrayLength()!=4)
+    || radius.GetProperty("conventionStudy").GetArrayLength()!=10
+    || radius.GetProperty("conventionStudy").EnumerateArray().Any(r=>
+        r.GetProperty("uniquePairs").GetInt32()!=r.GetProperty("published").GetInt32()))
     throw new InvalidDataException("Expected the reference experiment reports.");
 string doc=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"template.html"))
     .Replace("__REPORTS__",JsonSerializer.Serialize(new{runs,cross,search,grid,radius}))

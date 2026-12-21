@@ -107,5 +107,139 @@
         8
       ]
     }
-  ]
+  ],
+  "conventionStudy": [
+    {
+      "numerator": 0,
+      "denominator": 1,
+      "published": 28,
+      "uniquePairs": 28,
+      "bothOrdersOnTie": 28,
+      "extraCopies": 0,
+      "matchesWithBothOrdersOnTie": true
+    },
+    {
+      "numerator": 10,
+      "denominator": 1,
+      "published": 22,
+      "uniquePairs": 22,
+      "bothOrdersOnTie": 24,
+      "extraCopies": 2,
+      "matchesWithBothOrdersOnTie": false
+    },
+    {
+      "numerator": 175,
+      "denominator": 1,
+      "published": 26,
+      "uniquePairs": 26,
+      "bothOrdersOnTie": 26,
+      "extraCopies": 0,
+      "matchesWithBothOrdersOnTie": true
+    },
+    {
+      "numerator": 875,
+      "denominator": 1,
+      "published": 18,
+      "uniquePairs": 18,
+      "bothOrdersOnTie": 18,
+      "extraCopies": 0,
+      "matchesWithBothOrdersOnTie": true
+    },
+    {
+      "numerator": 250,
+      "denominator": 1,
+      "published": 20,
+      "uniquePairs": 20,
+      "bothOrdersOnTie": 22,
+      "extraCopies": 2,
+      "matchesWithBothOrdersOnTie": false
+    },
+    {
+      "numerator": 1075,
+      "denominator": 1,
+      "published": 20,
+      "uniquePairs": 20,
+      "bothOrdersOnTie": 22,
+      "extraCopies": 2,
+      "matchesWithBothOrdersOnTie": false
+    },
+    {
+      "numerator": 50,
+      "denominator": 1,
+      "published": 20,
+      "uniquePairs": 20,
+      "bothOrdersOnTie": 20,
+      "extraCopies": 0,
+      "matchesWithBothOrdersOnTie": true
+    },
+    {
+      "numerator": 475,
+      "denominator": 1,
+      "published": 20,
+      "uniquePairs": 20,
+      "bothOrdersOnTie": 20,
+      "extraCopies": 0,
+      "matchesWithBothOrdersOnTie": true
+    },
+    {
+      "numerator": 986,
+      "denominator": 1,
+      "published": 16,
+      "uniquePairs": 16,
+      "bothOrdersOnTie": 18,
+      "extraCopies": 2,
+      "matchesWithBothOrdersOnTie": false
+    },
+    {
+      "numerator": 590,
+      "denominator": 3,
+      "published": 12,
+      "uniquePairs": 12,
+      "bothOrdersOnTie": 12,
+      "extraCopies": 0,
+      "matchesWithBothOrdersOnTie": true
+    }
+  ],
+  "distinctPositiveFWithTies": 4215,
+  "tiedExamplesAtF10": [
+    {
+      "u": [
+        1,
+        -7
+      ],
+      "v": [
+        1,
+        3
+      ],
+      "k": [
+        2,
+        -4
+      ]
+    },
+    {
+      "u": [
+        1,
+        -3
+      ],
+      "v": [
+        1,
+        7
+      ],
+      "k": [
+        2,
+        4
+      ]
+    }
+  ],
+  "candidateAccounting": {
+    "horizontalPairsWithTies": 900,
+    "verticalPairs": 10981,
+    "unfilteredWithTies": 9882900,
+    "publishedExcessOverBound": 731834,
+    "unfilteredOrdered": 19436370,
+    "genericOrdered": 19380940,
+    "unfilteredUniqueIncludingIdentical": 9719100,
+    "excludedUnique": 28630,
+    "extraGenericCopiesOnTies": 161794
+  }
 }

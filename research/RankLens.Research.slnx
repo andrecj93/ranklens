@@ -4,6 +4,7 @@
   <Project Path="Crosscheck/Crosscheck.csproj" />
   <Project Path="Dynamics/Dynamics.csproj" />
   <Project Path="Grid/Grid.csproj" />
+  <Project Path="Plasma/Plasma.csproj" />
   <Project Path="Explorer/Explorer.csproj" />
   <Project Path="Search/Search.csproj" />
   <Project Path="Waves/Waves.csproj" />
