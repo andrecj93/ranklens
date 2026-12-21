@@ -1,0 +1,69 @@
+{
+  "uMax": 128,
+  "vMax": 16,
+  "boxes": [
+    {
+      "from": 1,
+      "to": 256,
+      "primitive": 3389,
+      "alreadyInCatalogue": 185,
+      "baseCertificateInconclusive": 25,
+      "positiveSign": {
+        "directions": 1589,
+        "candidates": 7827096,
+        "exactSquares": 1179,
+        "confirmedDirections": 439,
+        "heightUpTo10000": 23
+      },
+      "negativeSign": {
+        "directions": 1590,
+        "candidates": 7733378,
+        "exactSquares": 1164,
+        "confirmedDirections": 310,
+        "heightUpTo10000": 20
+      }
+    },
+    {
+      "from": 257,
+      "to": 512,
+      "primitive": 3323,
+      "alreadyInCatalogue": 11,
+      "baseCertificateInconclusive": 8,
+      "positiveSign": {
+        "directions": 1631,
+        "candidates": 9325812,
+        "exactSquares": 407,
+        "confirmedDirections": 190,
+        "heightUpTo10000": 4
+      },
+      "negativeSign": {
+        "directions": 1673,
+        "candidates": 9517788,
+        "exactSquares": 416,
+        "confirmedDirections": 206,
+        "heightUpTo10000": 2
+      }
+    }
+  ],
+  "positiveSign": {
+    "directions": 3220,
+    "candidates": 17152908,
+    "exactSquares": 1586,
+    "confirmedDirections": 629,
+    "heightUpTo10000": 27
+  },
+  "negativeSign": {
+    "directions": 3263,
+    "candidates": 17251166,
+    "exactSquares": 1580,
+    "confirmedDirections": 516,
+    "heightUpTo10000": 22
+  },
+  "all": {
+    "directions": 6483,
+    "candidates": 34404074,
+    "exactSquares": 3166,
+    "confirmedDirections": 1145,
+    "heightUpTo10000": 49
+  }
+}

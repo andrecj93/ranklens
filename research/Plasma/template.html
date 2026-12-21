@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>RankLens · Ondas de plasma</title>
+<style>
+:root{--ink:#122c35;--dim:#49616a;--line:#cbd8d5;--teal:#00756c;--orange:#ac480d;--paper:#f0f5f2;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:970px;background:var(--paper);font:16px/1.48 system-ui,sans-serif;color:var(--ink);padding:0 24px 44px}
+header,.row,.keys,.controls,.brand,.meta,.top{display:flex;align-items:center;gap:12px}
+header,.meta,.top{justify-content:space-between}
+header{height:66px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font-weight:770;font-size:19px;letter-spacing:-.7px;gap:8px}
+.tag{color:var(--teal);font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase}
+h1{font-size:clamp(29px,4.7vw,46px);line-height:1.04;letter-spacing:-.05em;max-width:740px;margin:26px 0 12px}
+p{margin:0 0 16px;color:var(--dim)}.intro{max-width:730px}
+button,select{cursor:pointer;min-height:44px;background:white;color:var(--ink);border:1px solid var(--line);font:600 14px system-ui;border-radius:10px;padding:8px 13px}
+button[aria-pressed=true],#play{background:var(--ink);border-color:var(--ink);color:white}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #009c90;outline-offset:3px}
+.top{margin:20px 0 12px}.row{gap:6px;flex-wrap:wrap}
+select{max-width:100%;font-size:14px;min-width:0}
+.board{border-radius:20px;background:#fff;border:1px solid #d5e0dc;padding:22px;box-shadow:0 3px 14px #143d3810}
+.meta{gap:8px;font-size:14px;margin-bottom:16px}
+#status{background:#e2f5ef;color:#006054;padding:4px 10px;border-radius:7px;font-size:13px;font-weight:650}
+#status.warn{background:#ffead6;color:#84330d}
+#params{font-family:var(--mono);color:var(--dim)}
+.visual{display:grid;grid-template-columns:32% auto;grid-template-areas:"map metrics" "map plot";gap:12px 26px;align-items:center}
+figure{margin:0;grid-area:map}canvas{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:#102133}
+figcaption{font-size:13px;text-align:center;color:var(--dim);margin-top:7px}
+.scale{display:inline-block;width:38%;height:7px;border-radius:4px;background:linear-gradient(90deg,#61e2ef,#101934,#ffb04e);vertical-align:middle}
+.keys{grid-area:metrics;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{font-size:14px;color:var(--dim);font-weight:550;letter-spacing:-.25px}
+.metric b{display:block;color:var(--ink);font-size:clamp(22px,3.8vw,33px);font-weight:700;letter-spacing:-.055em;font-variant-numeric:tabular-nums;line-height:1.17}
+.metric:nth-child(2) b{color:var(--orange)}.metric:nth-child(3) b{color:var(--teal)}
+.key{width:15px;display:inline-block;vertical-align:middle;margin-right:5px;border-top:3px solid var(--ink)}
+.metric:nth-child(2) .key{border-top:3px dashed var(--orange)}
+.metric:nth-child(3) .key{border-top:3px dotted var(--teal)}
+.plot{grid-area:plot;min-width:0}#chart{display:block;width:100%;overflow:visible}
+.controls{margin:15px 0 0;border-top:1px solid #dfebe7;padding-top:14px}
+#play{min-width:108px;padding:6px 10px}input{accent-color:var(--teal);min-width:0;flex:1;height:32px;cursor:pointer;margin:0}
+output{font:600 14px var(--mono);min-width:63px;text-align:right}
+#readout{font-size:14px;padding-top:9px;color:var(--dim);margin:0}
+h2{font-size:21px;letter-spacing:-.7px;line-height:1.22;margin:0 0 8px}
+.note{padding:18px 20px;margin-top:16px;border-radius:13px;background:#dcece6;border-left:4px solid var(--teal)}
+.note.warn{background:#fce8d9;border-color:var(--orange)}
+.note p{color:#243f43;margin:0}.note p+p{margin-top:8px;font-size:14px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-size:16px;font-weight:670}details p{font-size:15px;margin-top:12px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+th,td{padding:8px 3px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+footer{font-size:13px;color:var(--dim);margin:18px 0 0}a{color:var(--teal);font-weight:630}
+@media(max-width:750px){
+body{padding:0 14px 32px}.top{align-items:stretch;flex-direction:column;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:4px;align-items:stretch}.row button{font-size:13px}
+button,select{font-size:14px;padding:6px 4px}select{font-size:16px;padding:6px 9px;width:100%}
+h1{margin-top:17px}header{height:50px}.intro{font-size:15px;margin-bottom:12px}
+.board{padding:14px}.visual{grid-template-columns:49% auto;grid-template-areas:"map metrics" "plot plot";gap:13px 15px}
+.keys{grid-template-columns:1fr;align-self:start;gap:10px}.metric b{font-size:26px}.metric{font-size:13px}
+.meta{margin-bottom:13px}#status{font-size:12px;padding:4px 6px}#params{font-size:12px}
+figcaption{font-size:12px}.controls{gap:9px;margin-top:10px;padding-top:11px}
+#play{min-width:88px;font-size:13px;padding:6px}output{min-width:55px;font-size:13px}.note{padding:16px}.note p{font-size:15px}
+#chart{max-height:215px}figure{max-width:220px;justify-self:center;width:100%}.tag{font-size:11px}.brand{font-size:17px}
+}
+@media(max-width:365px){body{padding:0 10px 24px}.board{padding:11px}.metric b{font-size:23px}
+.row button{font-size:12px}.tag{font-size:10px}.meta{flex-wrap:wrap}.visual{gap:10px}.keys{gap:7px}.metric{font-size:12px}
+table{font-size:12px}figcaption{font-size:11px}}
+</style>
+<header><span class="brand"><svg width="35" height="28" viewBox="0 0 35 28" aria-hidden="true"><g fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M2 14Q8 -6 17 14T33 14" stroke="#00756c"/><path d="M2 17Q9 35 17 14T33 11" stroke="#cd661e"/></g></svg>RankLens</span><span class="tag">Laboratório de plasma</span></header>
+<main>
+<h1>Quanta energia chega à terceira onda?</h1>
+<p class="intro">Duas ondas começam com toda a energia. Vê como se forma uma terceira e compara duas previsões em C# com uma simulação de plasma em 2D.</p>
+<div class="top">
+<div class="row" role="group" aria-label="Experiências em destaque">
+<button data-run="1">Quase exata</button><button data-run="7">Mais amplitude</button><button data-run="8">No limite</button>
+</div>
+<select id="case" aria-label="Escolher uma das nove experiências"></select>
+</div>
+<section class="board" aria-label="Energia da terceira onda em percentagem da energia inicial">
+<div class="meta"><span id="status"></span><span id="params"></span></div>
+<div class="visual">
+<figure><canvas id="map" width="64" height="64" role="img" aria-label="Potencial elétrico na grelha periódica, com azul para valores negativos e laranja para positivos"></canvas>
+<figcaption>Potencial elétrico<br>− &nbsp;<span class="scale"></span>&nbsp; +</figcaption></figure>
+<div class="keys">
+<div class="metric"><span class="key"></span><span id="source"></span><b id="field"></b></div>
+<div class="metric"><span class="key"></span>3 ondas<b id="triad"></b></div>
+<div class="metric"><span class="key"></span>20 pares<b id="network"></b></div>
+</div>
+<div class="plot"><svg id="chart" viewBox="0 0 430 177" role="img" aria-label="Energia da terceira onda ao longo do tempo, de zero a cem"></svg></div>
+</div>
+<div class="controls"><button id="play">▶︎ Ver início</button><input id="time" type="range" min="0" max="20" value="20" step="1" aria-label="Tempo da simulação"><output for="time" id="clock"></output></div>
+<p id="readout"></p>
+</section>
+<section id="note" class="note" aria-live="polite"><h2 id="title"></h2><p id="lesson"></p><p id="check"></p></section>
+<details><summary>Como interpreto as cores e as linhas?</summary>
+<p>O mapa mostra o potencial elétrico simulado. Azul e laranja indicam sinais opostos e a zona escura fica perto de zero. A escala é fixa ao longo de cada ensaio e muda entre ensaios. A cor não indica temperatura.</p>
+<p>O eixo horizontal mostra tempo sem unidade física. Cada ponto corresponde a uma das 21 amostras guardadas. A altura mostra a energia da terceira onda em percentagem da energia inicial. A linha com pontos quase coincide com a linha escura quando a previsão é boa.</p>
+<p>O primeiro cálculo só deixa três ondas trocar energia. O segundo permite 20 pares de modos de Fourier. Cada par representa uma onda real. A referência calcula o campo numa grelha. A experiência «No limite» usa um programa independente com uma grelha maior.</p>
+<p>O parâmetro F altera o tamanho do domínio, as frequências e a intensidade da interação. A amplitude inicial é indicada por ε. Estes ensaios começam sempre com 25% da energia na primeira onda e 75% na segunda.</p></details>
+<details><summary>Quando vale a pena simular o campo?</summary>
+<p>Comparamos a previsão de 20 pares com outra de 42 pares. Se diferirem mais de 0,1 pontos percentuais em algum dos 21 instantes, o RankLens recomenda verificar o campo. Este limite é uma escolha experimental. Duas aproximações podem concordar e estar ambas erradas.</p>
+<p id="worst"></p><p id="stress"></p>
+<p>Nos oito primeiros casos usámos o PhysicsKit 0.4.1 em grelha 64 × 64 e repetimos os cálculos com outra resolução e passos mais curtos. No último usámos um segundo programa em NumPy, com filtragem espectral e grelha 240 × 240. A imagem foi reduzida a 64 × 64 para visualização. As percentagens usam a grelha de origem.</p></details>
+<details><summary>O que aconteceu com outras ondas?</summary>
+<p>Escolhemos ainda quatro combinações diferentes com ressonância exata. Compara a energia final prevista com a do segundo programa, em grelha 144 × 144. A duração varia entre ensaios. Uma ressonância exata pode transferir muito pouca energia no tempo observado.</p>
+<table><thead><tr><th>F</th><th>3 ondas</th><th>20 pares</th><th>Campo</th></tr></thead><tbody id="extra"></tbody></table>
+<p>Os tempos e os vetores estão no relatório do projeto. Os valores da tabela estão arredondados.</p></details>
+<details><summary>Que papel tem a prova matemática?</summary>
+<p>O RankLens usa aritmética exata para identificar se as frequências encaixam. Este teste finito e o cálculo de energia funcionam sem a conjetura de Birch e Swinnerton-Dyer. A igualdade de postos é estudada noutra parte do projeto, para questões de existência de pontos racionais.</p>
+<p>O modelo de Hasegawa–Mima simula ondas de deriva num quadrado periódico idealizado. Os dados servem para testar métodos numéricos e ensinar física. Não permitem tomar decisões sobre um reator.</p></details>
+</main>
+<footer>Dados calculados previamente · Funciona sem internet<br><a href="https://github.com/andrecj93/ranklens/tree/research/rossby-benchmarks/research/Plasma">Código e experiências</a> · <a href="https://pypi.org/project/physicskit/0.4.1/">PhysicsKit 0.4.1</a></footer>
+<script>
+'use strict';
+const data=/*REPORT*/, frames=/*FRAMES*/;
+const runs=[...data.runs,data.stress.trial], el=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x.toLocaleString('pt-PT',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=(x,n=2)=>fmt(x*100,n)+'%', unit=x=>x.toLocaleString('pt-PT',{maximumFractionDigits:5});
+const pp=x=>x<.0001?'< 0,0001':fmt(x,4);
+const names=['Ressonância exata','Ressonância próxima','Domínio maior','Domínio maior','Domínio maior','Amplitude baixa','Amplitude média','Mais amplitude','No limite'];
+let selected=7, timer=null;
+const ctx=el('map').getContext('2d'), img=ctx.createImageData(64,64);
+function paint(raw){
+ const s=atob(raw);
+ for(let i=0;i<4096;i++){
+  const a=(s.charCodeAt(i)-128)/127,lo=[16,25,52],hi=a>0?[255,176,78]:[97,226,239];
+  const j=4*((63-(i>>6))*64+(i%64));
+  for(let c=0;c<3;c++)img.data[j+c]=lo[c]+(hi[c]-lo[c])*Math.abs(a);
+  img.data[j+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+}
+function plot(r,idx){
+ const px=t=>51+t*3.59,py=v=>147-130*v;
+ let svg='<g font-size="15" font-family="system-ui" fill="#49616a">';
+ for(const v of [0,.5,1])svg+=`<path d="M51 ${py(v)} H410" stroke="#d4dfdd"/><text x="44" y="${py(v)+5}" text-anchor="end">${v*100}%</text>`;
+ for(const t of [0,25,50,75,100])svg+=`<text x="${px(t)}" y="169" text-anchor="middle">${t}</text>`;
+ let p=r.samples[idx];
+ svg+=`</g><path d="M${px(p.t)} 13 V147" stroke="#74888c" stroke-dasharray="3 3"/>`;
+ for(const [key,color,width,dash] of [['field','#122c35',5,''],['triad','#ac480d',3,'8 5'],['network','#05b8a5',3,'1 6']]){
+  const points=r.samples.map(a=>px(a.t)+','+py(a[key])).join(' ');
+  svg+=`<polyline points="${points}" stroke="${color}" fill="none" stroke-width="${width}" stroke-dasharray="${dash||'none'}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svg+=`<circle cx="${px(p.t)}" cy="${py(p[key])}" r="${key==='field'?6:4}" fill="${color}" stroke="#fff" stroke-width="1"/>`;
+ }
+ el('chart').innerHTML=svg;
+}
+function render(){
+ let idx=Number(el('time').value),r=runs[selected],p=r.samples[idx];
+ el('clock').value='t = '+p.t;
+ el('time').setAttribute('aria-valuetext','Tempo '+p.t+' de 100');
+ for(const k of ['field','triad','network'])el(k).textContent=pct(p[k]);
+ paint(frames[selected][idx]); plot(r,idx);
+ el('readout').textContent='Diferença para a referência neste instante · 3 ondas '+pp(100*Math.abs(p.field-p.triad))+' p.p.  ·  20 pares '+pp(100*Math.abs(p.field-p.network))+' p.p.';
+ el('play').textContent=timer?'Ⅱ Pausa':idx===20?'▶︎ Do início':'▶︎ Ver';
+}
+function stop(){if(timer)clearInterval(timer);timer=null}
+function choose(i){
+ stop();selected=i;el('case').value=String(i);el('time').value=20;
+ const r=runs[i],last=r.samples.at(-1),s=r.sensitivity;
+ document.querySelectorAll('button[data-run]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.run)===i)));
+ el('params').textContent='F = '+unit(r.f)+' · ε = '+unit(r.epsilon);
+ el('status').textContent=r.exact?'Ressonância exata':'Sem ressonância exata';
+ el('status').classList.toggle('warn',!r.exact);
+ el('source').textContent=i===8?'Grelha 240²':'PhysicsKit';
+ el('note').classList.toggle('warn',s.reviewField);
+ let title,lesson;
+ if(i===8){
+  title='O modelo pequeno precisa de confirmação';
+  lesson='No fim, a previsão de 20 pares é '+pct(last.network)+' e a grelha dá '+pct(last.field)+'. No instante 25 a terceira onda tinha '+pct(r.samples[5].field)+'. Arrasta o tempo para veres quando começa a devolver energia.';
+ }else if(i===7){
+  title='Três ondas sobrestimam a transferência';
+  lesson='No fim, o modelo de três ondas prevê '+pct(last.triad)+'. A simulação dá '+pct(last.field)+'. Ao incluir outras interações, o erro desce de '+fmt(r.triadErrorPp)+' para '+fmt(r.networkErrorPp,4)+' pontos percentuais.';
+ }else if(i===1){
+  title='Um filtro exato deixaria esta interação de fora';
+  lesson='As frequências não encaixam exatamente. Mesmo assim, a terceira onda chega a '+pct(last.field)+' no fim. Com F = 1 e a mesma amplitude, o valor final é '+pct(runs[0].samples.at(-1).field)+'.';
+ }else{
+  title=r.exact?'A amplitude também conta':'O encaixe das frequências mudou';
+  lesson='Ao fim de 100 unidades de tempo, a terceira onda tem '+pct(last.field)+' da energia inicial. '+(r.exact?'Experimenta aumentar a amplitude sem mudar F.':'Experimenta os outros tamanhos de domínio com a mesma amplitude.');
+ }
+ el('title').textContent=title;el('lesson').textContent=lesson;
+ el('check').textContent=(s.reviewField?'Alerta · Verificar o campo. ':'Teste de sensibilidade · ')+'Entre 20 e 42 pares, a maior diferença observada foi de '+pp(s.maxSampledChangePp)+' p.p. O limiar escolhido é 0,1 p.p.';
+ render();
+}
+for(const [i,r] of runs.entries()){
+ el('case').add(new Option((i+1)+' · '+names[i]+' · F '+unit(r.f)+' · ε '+unit(r.epsilon),String(i)));
+}
+el('case').onchange=e=>choose(Number(e.target.value));
+document.querySelectorAll('button[data-run]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.run)));
+el('time').oninput=()=>{stop();render()};
+el('play').onclick=()=>{
+ if(timer){stop();render();return}
+ if(+el('time').value===20)el('time').value=0;
+ timer=setInterval(()=>{el('time').stepUp();if(+el('time').value===20)stop();render()},300);render();
+};
+el('worst').textContent='Nos oito casos do PhysicsKit, o maior erro final do modelo de 20 pares foi '+fmt(data.maxFinalNetworkPp,4)+' p.p. Contando também os instantes intermédios, o maior erro foi '+fmt(data.maxSampledNetworkPp,4)+' p.p.';
+el('stress').textContent='No teste de maior amplitude, a previsão final mudou '+fmt(data.stress.trial.sensitivity.finalChangePp,3)+' p.p. ao passar para 42 pares. O erro do modelo de 20 pares face à grelha foi '+fmt(data.stress.trial.networkErrorPp,3)+' p.p.';
+for(const r of data.additional){
+ const row=el('extra').insertRow(),digits=r.field<.001?5:3;
+ for(const v of [r.numerator+(r.denominator===1?'':'/'+r.denominator),pct(r.triad,digits),pct(r.network,digits),pct(r.field,digits)])row.insertCell().textContent=v;
+}
+choose(7);
+</script>
+</html>

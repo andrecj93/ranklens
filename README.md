@@ -9,6 +9,18 @@ rank equality to see why only **4** remains possible.
 
 [Português](docs/pt-PT.md) · [Curve calculation](docs/curve.md) · [Proof replay](docs/replay.md) · [Congruent numbers](docs/congruent.md)
 
+## Experimental wave and catalogue tools
+
+The [research directory](research/README.md) contains a separate .NET 10 solution. Compare [two C# wave models with a plasma simulator](research/Plasma/README.md), explore energy transfer in an isolated triad, reproduce a fixed-output enumeration benchmark, and cross-check dated Waterloo and ICARM records. The enumeration filter and dynamic simulation work independently of the rank equality. Both offline interfaces are in Portuguese.
+
+```sh
+cd research
+dotnet run -c Release --project Plasma -- export Plasma RankLensPlasma.html
+dotnet run -c Release --project Explorer -- Sweep/signs.tsv Sweep/report.json Waves/reference/regression.csv RankLensLab.html
+```
+
+Open the generated files locally. The original RankLens commands below run from the repository root.
+
 ## Try it locally
 
 Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).

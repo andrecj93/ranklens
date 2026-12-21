@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "oracleGrids": 2756,
+  "randomGrids": 2048,
+  "thresholdCases": 4,
+  "knownPairs": 2,
+  "largeScale": 512,
+  "finite": {
+    "oracleGrids": 3179,
+    "boxLimit": 60,
+    "countByF": [
+      {
+        "numerator": 0,
+        "denominator": 1,
+        "hits": 28
+      },
+      {
+        "numerator": 1,
+        "denominator": 1,
+        "hits": 6
+      },
+      {
+        "numerator": 10,
+        "denominator": 1,
+        "hits": 22
+      },
+      {
+        "numerator": 50,
+        "denominator": 1,
+        "hits": 20
+      },
+      {
+        "numerator": 175,
+        "denominator": 1,
+        "hits": 26
+      },
+      {
+        "numerator": 590,
+        "denominator": 3,
+        "hits": 12
+      },
+      {
+        "numerator": 250,
+        "denominator": 1,
+        "hits": 20
+      },
+      {
+        "numerator": 475,
+        "denominator": 1,
+        "hits": 20
+      },
+      {
+        "numerator": 875,
+        "denominator": 1,
+        "hits": 18
+      },
+      {
+        "numerator": 986,
+        "denominator": 1,
+        "hits": 16
+      },
+      {
+        "numerator": 1075,
+        "denominator": 1,
+        "hits": 20
+      }
+    ]
+  }
+}

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RankLens · Laboratório de ondas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#182a36;font:16px/1.53 system-ui,sans-serif}
+main{width:min(100%,790px);padding:26px 18px 44px;margin:auto}
+header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid #ccd7d4}
+header strong{letter-spacing:-.7px;font-size:21px}header strong span{color:#05765e}
+small,footer,.muted{color:#526774;font-size:14px}h1,h2,p{margin:0 0 12px}
+h1{font-size:clamp(29px,5vw,39px);line-height:1.13;letter-spacing:-1.3px;max-width:620px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.55px}a{color:#056451;text-underline-offset:3px}
+section{margin:22px 0;background:white;border-radius:20px;padding:clamp(16px,4vw,27px);border:1px solid #d6e0db}
+.tag{color:#096853;letter-spacing:1.6px;font-size:12px;font-weight:720;margin-bottom:8px;display:block}
+button,input{font:inherit;font-weight:580;font-variant-numeric:tabular-nums}
+input,button{padding:10px 12px;min-height:44px;background:white;border-radius:10px;color:inherit;border:1px solid #aebfb9}
+button{cursor:pointer}button:active{transform:translateY(1px)}button:hover{background:#e5f3ed}
+button[aria-pressed=true],button.strong{background:#153642;color:white;border-color:#153642}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}input{width:98px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 18px}
+label{font-weight:550}.choice{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+#marks{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:18px 0}
+#marks span{border-radius:8px;background:#d9ede7;color:#154e43;text-align:center;padding:8px 0;font-weight:600}
+#marks span.end{border:2px dashed #829394;color:#516675;padding:6px 0;background:white}
+#marks span.add{border:2px solid #066c55;color:white;background:#066c55;padding:6px 0}
+.result{padding:15px 16px;border-radius:14px;background:#eaf1f3;margin:10px 0 16px}
+.result.yes{background:#e4f3ea;color:#134c3c}.result b{font-size:20px;letter-spacing:-.5px}
+.result p{margin:6px 0 0}.rows div{border-top:1px solid #d6e0db;padding:10px 0}
+.rows div:last-child{padding-bottom:0}.rows b{font-variant-numeric:tabular-nums}
+.good{color:#076749}details{margin-top:14px}summary{cursor:pointer;font-weight:550;min-height:38px}
+footer{padding:0 4px}p:last-child{margin-bottom:0}code{font-size:.96em}
+@media(min-width:620px){#marks{grid-template-columns:repeat(11,1fr)}}
+@media(max-width:390px){main{padding:18px 11px}#marks{gap:5px}.controls{gap:6px}button{padding:9px}.choice{font-size:15px}}
+</style>
+<style>
+main{width:min(100%,846px)}
+header{margin-bottom:20px} header strong{font-size:23px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+nav button{flex:1;padding:9px 5px;font-size:15px;white-space:nowrap}
+.subhead{font-size:17px;color:#425962;max-width:670px}
+[hidden]{display:none!important}
+.feature{background:#102e39;color:#fff;padding:clamp(16px,4vw,27px);border-radius:20px;margin-top:18px}
+.feature small{color:#bbd1d6}.feature .top{align-items:center;margin-bottom:16px}
+.feature select{color:white;background:#1a4350;max-width:100%;padding:10px 11px;font:inherit;border:1px solid #5b7c86;border-radius:10px}
+.feature .tag{color:#82e6c6}.feature h2{margin-bottom:0}
+.amp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.amp div{min-width:0}.amp strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(19px,4.2vw,29px);letter-spacing:-.7px}
+.amp div:last-child strong{color:#88edcb}
+.area{width:100%;height:166px;display:block;margin:10px 0}
+.axis{display:grid;grid-template-columns:1fr 2fr 2fr 2fr 1fr;text-align:center;font-size:12px;color:#c1d9e1}.axis span:first-child{text-align:left}.axis span:last-child{text-align:right}
+.feature input[type=range]{width:100%;margin:1px 0 8px;display:block;padding:0;accent-color:#81e7c7}
+.feature .how{display:flex;flex-wrap:wrap;gap:6px}
+.feature button{font-size:14px;color:#d0e3e7;background:transparent;border-color:#587581;flex:1;padding:8px 7px}
+.feature button[aria-pressed=true]{color:#102e39;background:#9af0d2;border-color:#9af0d2}
+.feature .view{min-height:44px;font-size:15px;margin-top:12px;color:#e3eff2}
+.tag{margin-bottom:7px}.row .mono{font-variant-numeric:tabular-nums}
+.dash{padding:10px 0 12px;border-top:1px solid #d3dddb}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+.comparison div{padding:13px;border-radius:12px;background:#eef3f4;display:grid;align-content:space-between}
+.comparison div:last-child{background:#def4eb}
+.comparison strong{font-size:clamp(22px,4vw,30px);letter-spacing:-1px}
+.chart-label{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;gap:8px;flex-wrap:wrap}
+.bar{margin:8px 0 18px;background:#e4ecee;height:11px;border-radius:6px;overflow:hidden}
+.bar div{background:#1b7567;height:100%}.bar.alt div{background:#54758c}
+#stats .result{min-height:75px}
+footer a{display:inline-block} label[for=t]{display:block;color:#e4f2f4;margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+@media(max-width:390px){.amp{gap:4px}nav button{font-size:14px}.area{height:140px}.feature .how button{font-size:13px}nav{gap:4px}}
+</style>
+<main>
+<header><strong>Rank<span>Lens</span></strong><small>Laboratório · 21 dez. 2026</small></header>
+<nav aria-label="Experiências">
+<button type="button" aria-pressed="true" aria-controls="energy">Ondas</button>
+<button type="button" aria-pressed="false" aria-controls="speed">Pesquisa</button>
+<button type="button" aria-pressed="false" aria-controls="curves">Catálogos</button>
+</nav>
+<noscript>Abre o ficheiro num navegador com JavaScript para explorar os resultados.</noscript>
+<article id="energy">
+<h1>Quanta energia chega à terceira onda?</h1>
+<p class="subhead">Duas ondas começam com toda a energia. Uma terceira pode recebê-la se o programa detetar a interação. Muda o método e compara o resultado para o mesmo instante.</p>
+<div class="feature">
+<div class="top"><div><span class="tag">MODELO DE TRÊS ONDAS</span><h2>Distribuição da energia</h2></div>
+<select id="wave" aria-label="Combinação de ondas">
+<option value="0">Artigo · caso 14</option><option value="1">Artigo · caso 209</option><option value="2">Exemplo · limite 6 144</option><option value="3">Pesquisa · direção 64, 97</option></select></div>
+<div class="amp">
+<div><small><i class="dot" style="background:#8ac2ff"></i>Onda 1</small><strong id="e1"></strong></div>
+<div><small><i class="dot" style="background:#f9c87a"></i>Onda 2</small><strong id="e2"></strong></div>
+<div><small><i class="dot" style="background:#8fefce"></i>Onda 3</small><strong id="e3"></strong></div>
+</div>
+<svg class="area" role="img" aria-label="Evolução da fração de energia de cada onda, com a terceira em verde na base" viewBox="0 0 600 180" preserveAspectRatio="none">
+<path id="band1" fill="#8ac2ff"/><path id="band2" fill="#f9c87a"/><path id="band3" fill="#8fefce"/>
+<rect id="shade" y="0" height="180" fill="#082531" opacity=".58"/>
+<line y1="0" y2="180" stroke="#fff" stroke-width="2.5" id="cursor"/>
+</svg>
+<div class="axis"><span>Início</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+<label for="t">Tempo do modelo <b id="when"></b></label>
+<input type="range" min="0" max="40" step="1" value="20" id="t">
+<div class="how" role="group" aria-label="Deteção da interação">
+<button type="button" aria-pressed="true">Exata</button><button type="button" aria-pressed="false">Igualdade direta</button><button type="button" aria-pressed="false">Tolerância</button>
+</div>
+<div class="view" aria-live="polite" id="explain"></div>
+</div>
+<section>
+<h2>Porque muda o resultado?</h2>
+<p>O computador arredonda frações ao usar <code>double</code>. No caso 14, uma diferença minúscula basta para a comparação com zero excluir uma interação válida. Uma tolerância apropriada também recupera a interação neste caso.</p>
+<p>No controlo com 472 combinações publicadas, a igualdade direta excluiu 105. A verificação com números inteiros aceitou as 472. A escolha do teste é independente da prova de BSD.</p>
+<details><summary>Condições e limites da simulação</summary>
+<p id="physical"></p>
+<p>Usámos uma interação isolada do modelo de Charney–Hasegawa–Mima, com F = 0, sem forçamento. O tempo é adimensional. O estado inicial foi escolhido para permitir comparar o cálculo em C# com uma solução analítica. Só o teste da ressonância usa inteiros exatos. O gráfico apresenta valores de uma integração numérica.</p>
+<p>O resultado não mede o rendimento de um reator nem prevê o estado da atmosfera. Quando alterámos o parâmetro físico F, na grelha de limite 60, as combinações exatas mudaram.</p>
+<div id="radius" class="rows"></div>
+<p class="muted" style="margin-top:12px">Reproduzimos as dez contagens e os 308 544 valores positivos distintos de F. Dois subtotais coincidem se contarmos também F = 0 e ambas as ordens em caso de empate horizontal. O total bruto de candidatos difere do artigo.</p>
+</details>
+</section>
+</article>
+<article id="speed" hidden>
+<h1>O que acelerou a pesquisa?</h1>
+<p class="subhead">Testámos duas ideias. Uma elimina pares impossíveis numa grelha. A outra usa a prova de BSD para decidir por onde começar.</p>
+<section><span class="tag">01 · FILTRO ARITMÉTICO</span><h2>Os mesmos resultados, em menos tempo</h2>
+<p>Fixámos os 466 vetores de saída do catálogo e procurámos as combinações que os produzem. O filtro elimina pares que falham testes simples de divisibilidade antes da verificação final.</p>
+<div class="comparison"><div><small>Procura exaustiva</small><strong id="full"></strong></div><div><small>Com filtro</small><strong id="fast"></strong></div></div>
+<p id="benchText"></p><p class="muted" id="benchNote"></p>
+</section>
+<section id="stats"><span class="tag">02 · PRIORIDADES MATEMÁTICAS</span>
+<h2>Existir significa ser fácil de encontrar?</h2>
+<p>A prova permite prever uma segunda solução independente para algumas direções. Fizemos a mesma pesquisa limitada nessas direções e nas restantes. A percentagem mede em quantas direções encontrámos um exemplo verificável.</p>
+<div id="which" class="controls" role="group" aria-label="Intervalos de coordenadas">
+<button aria-pressed="true">1 a 256</button><button aria-pressed="false">257 a 512</button><button aria-pressed="false">Ambos</button>
+</div>
+<div class="chart-label"><strong>Com garantia</strong><span id="rate1"></span></div>
+<div class="bar"><div id="bar1"></div></div>
+<div class="chart-label"><strong>Sem conclusão</strong><span id="rate2"></span></div>
+<div class="bar alt"><div id="bar2"></div></div>
+<div id="finding" class="result" aria-live="polite"></div>
+<p class="muted">Os dois intervalos aplicam-se às duas coordenadas da direção. Excluímos as direções do catálogo original. Um resultado vazio só indica que a pesquisa limitada não encontrou um exemplo com certificado.</p>
+</section>
+<section>
+<span class="tag">LIMITES DA GRELHA</span>
+<h2>Que combinações de ondas cabem na grelha?</h2>
+<p>Testámos um modelo simplificado de ondas de Rossby. Das 127 combinações adicionais que verificámos, estas quatro cabem numa grelha com limite 10 000. O limite é o maior valor permitido em cada coordenada, ignorando o sinal.</p>
+<div class="controls" role="group" id="limits" aria-label="Limite da grelha"></div>
+<div class="rows" id="grid" aria-live="polite"></div>
+<p class="muted" style="margin-top:16px">Um programa que enumere estas combinações deve incluir apenas as que cabem no limite escolhido. As quatro já podiam ser obtidas por métodos antigos. Este teste não mede a precisão de uma previsão meteorológica.</p>
+<details><summary>Porque interessa usar contas exatas?</summary>
+<p>Num catálogo de 472 combinações válidas, comparar diretamente com <code>double</code> rejeitou 105 por arredondamento no nosso teste. Ao eliminar os denominadores e usar <code>BigInteger</code>, o C# confirmou as 472. A correção deste erro é independente de BSD.</p></details>
+</section>
+</article>
+<article id="curves" hidden>
+<h1>Vale a pena continuar a procurar?</h1>
+<p class="subhead">Cruzámos 15 003 curvas de Waterloo com 9 129 do ICARM. Das 1 178 prioridades, 1 177 ficaram sem confirmação nesta comparação. Isso não prova que estejam por resolver.</p>
+<section>
+<span class="tag">03 · UNIVERSIDADE DE WATERLOO</span>
+<h2>Há mais uma solução independente?</h2>
+<p>Em <strong>__COUNT__ de 15 003</strong> curvas, ao aplicar o resultado da OpenAI, podemos garantir pelo menos mais uma. O C# verificou as soluções conhecidas. O cruzamento com o ICARM indica que uma destas linhas já tinha três soluções adicionais publicadas.</p>
+<div class="result yes">
+<b>Uma procura que se pode evitar</b>
+<p>Na linha 441, Waterloo lista 16 pontos. Pela paridade, o mínimo sobe a 17. O ICARM já listava 19 antes do manuscrito. Verificámos em C# que três desses pontos se podem juntar aos 16 de Waterloo.</p>
+<div class="controls" style="margin:12px 0 0"><button type="button" id="known">Ver linha 441</button><a href="https://elliptic-rank.icarm.cloud/curve/6378">Ver os 19 pontos</a></div>
+</div><form class="controls" id="lookup">
+<label for="line">Linha</label>
+<input id="line" type="number" min="2" max="15004" step="1" required value="248" inputmode="numeric">
+<button type="submit">Ver</button>
+<button type="button" id="next">Outro caso com +1</button>
+</form>
+<div class="top"><b id="case">Linha 248</b><button type="button" id="reset">Voltar à linha 248</button></div>
+<div class="choice" role="group" aria-label="O que se pode concluir">
+<button type="button" aria-pressed="false" id="off">Tabela original</button>
+<button type="button" aria-pressed="true" id="on">Aplicar a prova</button>
+</div>
+<div id="marks" aria-hidden="true"></div>
+<div id="answer" class="result" aria-live="polite"></div>
+<p id="reconcile" hidden class="result yes">Já há pelo menos 19. O ICARM publicou os pontos em novembro. Não é preciso procurar o 17.º. O máximo continua por determinar neste teste.</p><p class="muted">Cada quadrado numerado representa uma solução independente já listada. O +1 é a solução que sabemos que existe, mesmo sem a localizar. Só a linha 248 indica um máximo, contando o cabeçalho.</p>
+<h2 style="margin-top:22px">Por onde começar a procura?</h2>
+<p>Há 372 curvas com 20 soluções independentes listadas. Se o objetivo é encontrar uma 21.ª, começaria por estas quatro linhas. A prova garante que há mais uma em cada caso. Nas outras 368, este teste deixa a questão em aberto.</p>
+<div class="controls" id="pick" role="group" aria-label="Linhas onde o mínimo sobe de 20 para 21"></div>
+<p class="muted" id="picked" aria-live="polite"></p>
+<details><summary>Como funciona a dedução?</summary>
+<p>O posto indica quantos pontos independentes podem existir no máximo. A função associada à curva tem um sinal calculável. Pela equação funcional e pela igualdade de postos, o sinal −1 implica um posto ímpar e o sinal +1 implica um posto par. Se o mínimo conhecido tiver a paridade contrária, sobe pelo menos uma unidade.</p>
+<p>O PARI/GP calculou os sinais. O C# voltou a calcular o da linha 248 e verificou a independência dos pontos nas linhas que sobem. O teto de 17 vem de Waterloo. O estudo usa o resultado do manuscrito como premissa e não valida a sua demonstração geral.</p></details>
+</section>
+</article>
+<footer><a href="https://arxiv.org/abs/0905.1314">Equações do modelo</a> · <a href="https://arxiv.org/pdf/1210.2036">Raio de deformação</a> · <a href="https://elliptic-rank.icarm.cloud/curve/6378">ICARM · NSF DMS 2425401</a> · Dados de <a href="https://www.math.uwaterloo.ca/~mrubinst/elliptic_curves/index.html#conditional">Michael Rubinstein</a>, 9 dez. 2026 · <a href="https://github.com/openai/math/blob/main/lean/docs/386.md">Resultado utilizado</a> · <a href="https://arxiv.org/abs/1804.03092">Catálogo de ondas</a> · <a href="https://doi.org/10.1137/16M1077593">Modelo de Kopp</a></footer>
+</main>
+<script>
+'use strict';
+const data=__RANKS__,tests=__SAMPLES__,el=id=>document.getElementById(id);
+let line=248, theorem=true;
+function rises(v){return (v>0)!==(Math.abs(v)%2===0)}
+function show(){
+  const v=data[line-2], n=Math.abs(v), strict=rises(v), rise=theorem&&strict, exact=line===248;
+  const desc=v>0?'par':'ímpar';
+  el('reconcile').hidden=line!==441;
+  el('case').textContent='Linha '+line;
+  for(const b of el('pick').children)b.setAttribute('aria-pressed',String(+b.value===line));
+  el('picked').textContent=n===20&&strict?'Linha '+line+(theorem?' · Pelo menos 21 soluções independentes.':' · A tabela indica pelo menos 20 soluções independentes.'):'';
+  el('line').value=line;
+  el('on').setAttribute('aria-pressed',String(theorem));
+  el('off').setAttribute('aria-pressed',String(!theorem));
+  el('marks').innerHTML=Array.from({length:n},(_,i)=>'<span>'+(i+1)+'</span>').join('')+
+    (rise?'<span class="add">+1</span>':!theorem&&exact?'<span class="end">?</span>':'');
+  let title=exact?(theorem?'Exatamente 17':'16 ou 17'):'Pelo menos '+(n+Number(rise));
+  let msg='A equipa listou '+n+' pontos independentes. '+(exact?'O máximo publicado é 17.':'A tabela não indica um máximo.');
+  if(theorem){
+    msg='O número máximo de soluções independentes tem de ser '+desc+'. ';
+    if(rise)msg+=exact?'Entre 16 e 17, só 17 é ímpar. Falta localizar a 17.ª solução.':'Com '+n+' soluções já confirmadas, há pelo menos mais uma. O máximo pode ser ainda maior.';
+    else msg+='O mínimo conhecido já é '+desc+'. Este teste deixa em aberto se existem mais pontos independentes.';
+  }
+  el('answer').className=rise?'result yes':'result';
+  el('answer').innerHTML='<b>'+title+'</b><p>'+msg+'</p>';
+}
+el('lookup').onsubmit=e=>{e.preventDefault();line=Number(el('line').value);show()};
+el('next').onclick=()=>{do{line=line===data.length+1?2:line+1}while(line===441||!rises(data[line-2]));theorem=true;show()};
+el('reset').onclick=()=>{line=248;theorem=true;show()};
+el('on').onclick=()=>{theorem=true;show()};
+el('off').onclick=()=>{theorem=false;show()};
+data.forEach((v,i)=>{
+  if(v!==-20)return;
+  const b=document.createElement('button');
+  b.type='button';b.textContent=String(i+2);b.value=i+2;
+  b.onclick=()=>{line=i+2;theorem=true;show()};
+  el('pick').append(b);
+});
+show();
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function draw(h){
+  for(const b of el('limits').children)b.setAttribute('aria-pressed',String(+b.value===h));
+  el('grid').innerHTML=tests.map(t=>'<div class="row"><span>Exige '+fmt(t[7])+'</span><b class="'+(t[7]<=h?'good':'muted')+'">'+(t[7]<=h?'Incluir':'Excluir')+'</b></div>').join('');
+}
+for(const h of [5000,...tests.map(t=>t[7]),10000]){
+  let b=document.createElement('button');b.type='button';b.value=h;b.textContent=fmt(h);b.onclick=()=>draw(h);el('limits').append(b);
+}
+draw(5025);
+const lab=__REPORTS__;
+const navItems=[...document.querySelectorAll('nav button')];
+navItems.forEach(b=>b.onclick=()=>{
+  for(const item of navItems){
+    item.setAttribute('aria-pressed',String(item===b));
+    el(item.getAttribute('aria-controls')).hidden=item!==b;
+  }
+});
+function decimal(n,d=1){return n.toFixed(d).replace('.',',')}
+const percent=n=>decimal(n*100)+'%';
+let method=0;
+function energy(){
+  const wave=lab.runs[+el('wave').value], times=wave.samples, tick=+el('t').value;
+  const accepted=[wave.exactAccepted,wave.directAccepted,wave.toleranceAccepted][method];
+  const sample=accepted?times[tick]:times[0];
+  for(let i=1;i<=3;i++)el('e'+i).textContent=percent(sample['e'+i]);
+  el('when').textContent=decimal(times[tick].t);
+  const x=i=>i*600/(times.length-1);
+  const y=(s,k)=>k===0?0:k===3?180:k===1?180*s.e1:180*(s.e1+s.e2);
+  const points=(k)=>times.map((s,i)=>x(i)+','+y(accepted?s:times[0],k));
+  for(let k=1;k<=3;k++)el('band'+k).setAttribute('d','M'+points(k-1).join(' L')+' L'+points(k).reverse().join(' L')+'Z');
+  el('cursor').setAttribute('x1',x(tick)); el('cursor').setAttribute('x2',x(tick));
+  el('shade').setAttribute('x',x(tick));el('shade').setAttribute('width',600-x(tick));
+  el('explain').textContent=accepted?
+   (method===0?'Interação confirmada com inteiros. ':method===1?'Neste exemplo, a igualdade direta funciona. ':'A tolerância também aceita este caso. ')+
+   'A terceira onda tem '+percent(sample.e3)+' da energia.':
+   'A igualdade direta rejeita a interação. A terceira onda fica com 0%, em vez de '+percent(times[tick].e3)+'.';
+  el('physical').textContent='Vetores ('+wave.u.join(', ')+') + ('+wave.v.join(', ')+') = ('+wave.k.join(', ')+'). Diferença calculada com double de '+wave.doubleResidual.toExponential(3).replace('.',',')+'. A diferença exata é zero.';
+}
+const modes=[...document.querySelectorAll('.how button')];
+modes.forEach((b,i)=>b.onclick=()=>{
+  method=i;
+  modes.forEach((other,k)=>other.setAttribute('aria-pressed',String(k===i)));
+  energy();
+});
+el('t').oninput=energy;el('wave').onchange=energy;energy();
+el('radius').innerHTML=lab.radius.conventionStudy.map(r=>'<div class="row"><span>F = '+r.numerator+(r.denominator===1?'':'/'+r.denominator)+'</span><b>'+r.uniquePairs+' combinações</b></div>').join('');
+const g=lab.grid;
+function median(ms){return [...ms].sort((a,b)=>a-b)[Math.floor(ms.length/2)]/1000}
+el('full').textContent=decimal(median(g.exhaustiveMs),2)+' s';
+el('fast').textContent=decimal(median(g.sieveMs),3)+' s';
+el('benchText').textContent='Em ambos os casos, encontrámos '+g.unrestrictedPairs+' pares. Destes, '+g.matched+' satisfazem as convenções do artigo. O número de pares enviados para verificação final desceu de '+fmt(g.exhaustiveCandidates)+' para '+fmt(g.sieveCandidates)+'.';
+el('benchNote').textContent=(g.repetitions===1?'Uma execução':'Mediana de '+g.repetitions+' execuções')+' em Linux x64, .NET 10, com limite 5 000. O ganho vem do filtro. A comparação abrange apenas os vetores de saída conhecidos e não reproduz o tempo de pesquisa do artigo.';
+const tabs=[...el('which').children];
+function rates(i){
+  const selected=i===2?lab.search:lab.search.boxes[i];
+  const a=selected.positiveSign,b=selected.negativeSign;
+  for(const [k,row] of [[1,a],[2,b]]){
+    const rate=row.confirmedDirections/row.directions;
+    el('rate'+k).textContent=fmt(row.confirmedDirections)+' de '+fmt(row.directions)+' · '+percent(rate);
+    el('bar'+k).style.width=100*rate+'%';
+  }
+  el('finding').textContent=['Nas coordenadas menores, a taxa foi superior nas direções com garantia.','Nas coordenadas maiores, o grupo sem conclusão teve uma taxa ligeiramente superior.','O resultado varia com o intervalo. A garantia matemática não permite prever o custo da procura.'][i];
+  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+}
+tabs.forEach((b,i)=>b.onclick=()=>rates(i));rates(0);
+el('known').onclick=()=>{line=441;theorem=true;show()};
+</script>
+</html>
